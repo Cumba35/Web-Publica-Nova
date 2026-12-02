@@ -40,7 +40,10 @@ jobs:
         with:
           path: .
 
+  # Only the canonical public repository publishes the Pages artifact.
+  # The mirrored repository runs validation but never deploys a second site.
   deploy:
+    if: github.repository == 'Cumba35/Web-Publica-Nova'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
