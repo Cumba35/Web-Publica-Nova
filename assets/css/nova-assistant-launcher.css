@@ -1,0 +1,40 @@
+/* Lanzador informativo público de NOVA IA. No representa un chat activo. */
+#nova-ia-public-launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 2100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 16px 8px 9px;
+  border: 1px solid var(--accent, #6558e8);
+  border-radius: 999px;
+  color: var(--text, #fff);
+  background: var(--surface, #101a2b);
+  box-shadow: 0 5px 22px #0004;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+#nova-ia-public-launcher .nova-ia-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--accent, #6558e8);
+  letter-spacing: .02em;
+}
+#nova-ia-public-launcher:focus-visible {
+  outline: 3px solid var(--accent, #6558e8);
+  outline-offset: 4px;
+}
+@media (max-width: 650px) {
+  #nova-ia-public-launcher { right: 14px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nova-ia-public-launcher { transition: none; }
+}
