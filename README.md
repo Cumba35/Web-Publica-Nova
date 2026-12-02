@@ -142,3 +142,12 @@ No publicar repositorios fuente completos, archivos `.env`, claves, tokens, dato
 - `Nova-Nexus-C35/Web-Publica-Nova` es únicamente la copia espejo de respaldo/sincronización: puede ejecutar validaciones, pero su workflow no despliega GitHub Pages.
 - El workflow aplica esta regla mediante la condición `github.repository == 'Cumba35/Web-Publica-Nova'` en el job `deploy`. Así se evita publicar dos sitios desde dos copias.
 - Los repositorios fuente, incluido `Nova-APPS`, permanecen privados y no son orígenes de GitHub Pages.
+
+
+## NOVA IA — restauración del despliegue Railway — 2026-12-02
+
+- Se restableció la conexión de Railway con el repositorio fuente privado `Cumba35/Nova-IA`, rama `main`, directorio `/backend`.
+- El nuevo despliegue de `nova-ia-api` (`4a40d68c-c104-4879-9a6c-1ea69f7fae98`) terminó con estado `SUCCESS` el 2 de diciembre de 2026.
+- El servicio conserva el dominio `https://nova-ia-api-production.up.railway.app/`.
+- Este resultado confirma el despliegue, pero no equivale a una prueba de `/health`, autenticación multiusuario ni conversación web. La interfaz pública de chat continúa deshabilitada hasta completar esas pruebas.
+- La autenticación Google/Supabase sigue pendiente de comprobar con una sesión real y de confirmar las URL de redirección autorizadas.
