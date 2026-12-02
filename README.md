@@ -133,3 +133,12 @@ No publicar repositorios fuente completos, archivos `.env`, claves, tokens, dato
 - Pruebas de RLS ejecutadas en NOVA-STAGING con cuentas ficticias dentro de una transacción revertida; no se guardaron datos de prueba.
 - La primera versión no habilita imágenes/vídeos, notificaciones push, mensajes privados, federación ActivityPub ni integraciones externas automáticas. Los bloqueos se pueden revisar y deshacer desde «Cuentas bloqueadas».
 - Documentación técnica: [Social implementation](docs/SOCIAL_FEATURES_IMPLEMENTATION.md) y [External integrations](docs/EXTERNAL_SOCIAL_INTEGRATIONS.md) y [Open-source research](docs/OPEN_SOURCE_RESEARCH_AND_SOCIAL_ROADMAP.md).
+
+
+## Repositorio canónico de publicación — 2026-12-02
+
+- **Único origen de GitHub Pages:** [Cumba35/Web-Publica-Nova](https://github.com/Cumba35/Web-Publica-Nova), rama `main`.
+- **URL publicada:** https://cumba35.github.io/Web-Publica-Nova/.
+- `Nova-Nexus-C35/Web-Publica-Nova` es únicamente la copia espejo de respaldo/sincronización: puede ejecutar validaciones, pero su workflow no despliega GitHub Pages.
+- El workflow aplica esta regla mediante la condición `github.repository == 'Cumba35/Web-Publica-Nova'` en el job `deploy`. Así se evita publicar dos sitios desde dos copias.
+- Los repositorios fuente, incluido `Nova-APPS`, permanecen privados y no son orígenes de GitHub Pages.
