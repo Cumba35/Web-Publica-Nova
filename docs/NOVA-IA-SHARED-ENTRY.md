@@ -2,12 +2,12 @@
 
 Fecha: 2026-11-19
 
-Este sitio incorpora el lanzador común de NOVA IA servido desde Nova Apps:
-- CSS: https://cumba35.github.io/Nova-APPS/js/nova/assistant-launcher.css
-- JavaScript: https://cumba35.github.io/Nova-APPS/js/nova/assistant-launcher.js
-- Conversación central: https://cumba35.github.io/Nova-APPS/#nova-ia
+Este sitio incorpora un acceso informativo común a NOVA IA, servido desde el propio repositorio público Web-Publica-Nova:
+- CSS: /Web-Publica-Nova/assets/css/nova-assistant-launcher.css
+- JavaScript: /Web-Publica-Nova/assets/js/nova-assistant-launcher.js
+- Destino público: https://cumba35.github.io/Web-Publica-Nova/nova-ia/
 
-El lanzador se añade a las páginas HTML de este repositorio y dirige a la conversación central de Nova Apps. No duplica el modelo, no almacena conversaciones ni credenciales y no crea una sesión independiente. La autenticación, el historial y la memoria siguen sujetos a los controles de Nova Apps y a los servicios existentes.
+El lanzador conduce a la ficha pública de NOVA IA. No inicia una conversación ni crea una sesión, y no sustituye la autenticación, el historial, la memoria ni los servicios privados. La ficha informa expresamente de que el chat web no está habilitado.
 
 La integración depende de que GitHub Pages de Nova Apps publique y sirva esos dos recursos. La presencia de los enlaces en GitHub no confirma que el despliegue público haya terminado. Debe comprobarse desde móvil y escritorio después de la publicación.
 
