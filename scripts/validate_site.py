@@ -162,6 +162,20 @@ else:
     if 'assets/js/account.js' not in navigation_js:
         errors.append("assets/js/site-navigation.js: does not load the shared account/menu controller.")
 
+# The NOVA IA public launcher must be self-hosted by this public repository.
+launcher_css = ROOT / "assets" / "css" / "nova-assistant-launcher.css"
+launcher_js = ROOT / "assets" / "js" / "nova-assistant-launcher.js"
+for required_file in (launcher_css, launcher_js):
+    if not required_file.is_file():
+        errors.append(f"Missing public NOVA IA launcher asset: {required_file.relative_to(ROOT)}")
+for page_path in (ROOT / "nova-ia" / "index.html", ROOT / "nova-apps" / "index.html"):
+    if page_path.is_file():
+        page_html = page_path.read_text(encoding="utf-8")
+        if "../assets/css/nova-assistant-launcher.css" not in page_html:
+            errors.append(f"{page_path.relative_to(ROOT)}: missing local NOVA IA launcher stylesheet.")
+        if "../assets/js/nova-assistant-launcher.js" not in page_html:
+            errors.append(f"{page_path.relative_to(ROOT)}: missing local NOVA IA launcher script.")
+
 # The public sitemap must list every published HTML route, and robots.txt must expose it.
 sitemap_file = ROOT / "sitemap.xml"
 robots_file = ROOT / "robots.txt"
