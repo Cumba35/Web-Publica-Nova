@@ -57,7 +57,7 @@ Estas páginas son superficies públicas informativas y enlaces de acceso; no su
 - Noticias Nova no muestra titulares ficticios ni activa un feed hasta disponer de un flujo editorial verificado.
 - Nova Chat permanece en desarrollo; no se presenta como mensajería operativa.
 - Multimedia Nova publica un panel autenticado en `multimedia-nova/`; la API permanece en Railway y las conexiones Dropbox/Google requieren autorización individual. Las pruebas reales de carga/descarga siguen pendientes.
-- NOVA IA es informativa; el backend administrativo no está aprobado para exposición pública hasta completar autenticación multiusuario y controles de seguridad.
+- NOVA IA mantiene una ficha informativa pública. El panel de control de bots se sirve en `nova-ia/admin-bots.htm`, fuera del sitemap y con `noindex`; exige la cuenta Google del propietario y usa la API autenticada de Railway. La sesión real desde el dominio público debe validarse después del despliegue.
 
 No publicar repositorios fuente completos, archivos `.env`, claves, tokens, datos de usuarios, bases de datos, paneles administrativos ni documentación interna.
 
