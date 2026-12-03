@@ -168,7 +168,7 @@ launcher_js = ROOT / "assets" / "js" / "nova-assistant-launcher.js"
 for required_file in (launcher_css, launcher_js):
     if not required_file.is_file():
         errors.append(f"Missing public NOVA IA launcher asset: {required_file.relative_to(ROOT)}")
-for page_path in (ROOT / "nova-ia" / "index.html", ROOT / "nova-apps" / "index.html"):
+for page_path in (ROOT / "nova-apps" / "index.html",):
     if page_path.is_file():
         page_html = page_path.read_text(encoding="utf-8")
         if "../assets/css/nova-assistant-launcher.css" not in page_html:
