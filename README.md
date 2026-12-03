@@ -176,3 +176,10 @@ El código OAuth compartido por el usuario es de un solo uso y de corta duració
 El usuario reportó el error de autenticación `Invalid API key`. Se consultaron las claves publishable activas del proyecto Supabase `suirbghmnuxixktzkrze` y se comparó el valor configurado en `assets/js/supabase-client.js`. La clave del frontend tenía una diferencia de un carácter respecto de la clave publishable activa. Se corrigió el valor en el cliente compartido. No se modificó ni publicó ninguna clave secreta o `service_role`.
 
 La comparación previa confirmó que `assets/js/supabase-client.js` y este README eran idénticos en ambas copias antes del cambio. La corrección se aplicó en ambos repositorios. Pendiente: comprobar los SHA posteriores, confirmar el despliegue del repositorio canónico `Cumba35/Web-Publica-Nova` y repetir el inicio de sesión Google para validar la sesión de extremo a extremo. El chat público permanece deshabilitado hasta superar esa prueba.
+
+
+## NOVA IA — resultado de prueba de inicio de sesión — 2026-12-03 03:02 UTC
+
+El usuario confirmó que, después de corregir la clave publishable de Supabase en `assets/js/supabase-client.js`, NOVA IA pudo iniciar sesión correctamente. El workflow canónico `Deploy Web Publica Nova` para el commit `3d9a06d855ea0578457a32f55d7a9c7e69b03f6e` terminó con conclusión `success` (run 333). La auditoría separada de Gitleaks terminó en `failure` porque clasificó la clave publishable pública del frontend como `generic-api-key`; no identificó una clave `service_role` ni una credencial secreta. Este hallazgo queda pendiente de tratar mediante configuración segura del escáner.
+
+La autenticación inicial queda confirmada por el reporte del usuario. Aún falta verificar persistencia tras recargar/cerrar y volver a abrir la página, así como comprobar autorización y endpoints antes de habilitar el chat público. Mantener el chat público deshabilitado hasta completar esas pruebas.
