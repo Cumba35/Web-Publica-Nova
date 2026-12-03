@@ -1,4 +1,4 @@
-/* Acceso informativo al proyecto NOVA IA desde el portal público. */
+/* Acceso directo a la ventana de conversación de NOVA IA. */
 (() => {
   "use strict";
   function mount() {
@@ -6,8 +6,8 @@
     const link = document.createElement("a");
     link.id = "nova-ia-public-launcher";
     link.href = "/Web-Publica-Nova/nova-ia/";
-    link.setAttribute("aria-label", "Consultar la página pública de NOVA IA");
-    link.title = "Información pública de NOVA IA";
+    link.setAttribute("aria-label", "Abrir la ventana de chat de NOVA IA");
+    link.title = "Abrir chat NOVA IA";
     const mark = document.createElement("span");
     mark.className = "nova-ia-mark";
     mark.setAttribute("aria-hidden", "true");
