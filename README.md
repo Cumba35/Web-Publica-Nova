@@ -159,3 +159,13 @@ Supabase Auth logs confirmed a successful Google login event and a successful /c
 Updated `assets/js/account.js` to display a persistent session status beside the account button, refresh the session when the page becomes visible, and provide clearer status/error feedback. This is a frontend presentation/recovery improvement; it does not by itself certify a full security review or authorize enabling the public NOVA IA chat.
 
 The change was applied to both repository copies and their file blob SHA was verified identical: `0f3d80ff0b776ce4ccb0369a69bd66dda87cf43a`.
+
+## NOVA IA — corrección de intercambio PKCE — 2026-12-03
+
+El usuario confirmó que Google redirigía a `/nova-ia/` con un parámetro `?code=`, pero la interfaz indicaba que no había sesión. Se cambió el manejo del callback: `detectSessionInUrl` se desactiva en el cliente compartido y `assets/js/account.js` intercambia explícitamente el código mediante `supabase.auth.exchangeCodeForSession(code)` antes de consultar/mostrar la sesión. El parámetro `code` se elimina de la URL únicamente después de un intercambio exitoso; los errores se muestran en el estado de cuenta.
+
+Los cambios se aplicaron en ambas copias públicas y se verificaron SHA idénticos:
+- `assets/js/account.js`: `00c442f04849d7a4311deab281419889d8932918`
+- `assets/js/supabase-client.js`: `d0c201c7540540786f9af39c1f31b1ed772bc765`
+
+El código OAuth compartido por el usuario es de un solo uso y de corta duración; no debe reutilizarse. Tras la publicación, debe iniciar un flujo Google nuevo en el mismo navegador/dispositivo que inició la autorización PKCE. La sesión visible aún requiere prueba de extremo a extremo.
