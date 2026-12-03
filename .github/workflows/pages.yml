@@ -29,6 +29,8 @@ jobs:
         run: |
           node --input-type=module --check < nova-ia/admin-core.js
           node --input-type=module --check < nova-ia/js/nova/admin-bots.js
+          node --input-type=module --check < nova-ia/chat.js
+          node --input-type=module --check < nova-nexus/admin-center.js
       - name: Validate Fútbol Nova project mirror
         run: python3 futbol-nova/tools/validate_public_copy.py
       - name: Scan public files for accidental secrets
@@ -63,7 +65,7 @@ jobs:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          routes=("" "nova-apps/" "nova-ecommerce/" "nova-bank/" "nova-novels/" "nova-nexus/" "noticias-nova/" "nova-chat/" "multimedia-nova/" "nova-ia/" "nova-ia/admin-bots.htm" "nova-social/" "futbol-nova/")
+          routes=("" "nova-apps/" "nova-ecommerce/" "nova-bank/" "nova-novels/" "nova-nexus/" "noticias-nova/" "nova-chat/" "multimedia-nova/" "nova-ia/" "nova-ia/admin-bots.htm" "nova-nexus/admin-center.htm" "nova-social/" "futbol-nova/")
           for route in "${routes[@]}"; do
             url="${PAGES_URL}${route}"
             success=0
