@@ -190,3 +190,13 @@ La autenticación inicial queda confirmada por el reporte del usuario. Aún falt
 Después de la confirmación inicial del inicio de sesión, el usuario informó que la sesión de NOVA IA se mantiene activa tras recargar/volver a abrir la página. Esto confirma la persistencia de la sesión en la prueba interactiva realizada desde su navegador/dispositivo.
 
 La autenticación y su persistencia quedan confirmadas según la prueba reportada por el usuario. Aún no se consideran validados la autorización de todas las operaciones, los endpoints protegidos, ni la seguridad completa del backend. La interfaz pública de chat debe permanecer deshabilitada hasta completar esas comprobaciones. Sigue pendiente resolver el falso positivo de Gitleaks para la clave publishable pública mediante una excepción precisa y segura, sin excluir el archivo completo ni debilitar el escaneo.
+
+
+## NOVA IA — ventana de chat global — 2026-12-03
+
+- El botón flotante global abre una ventana integrada que carga la conversación central de `/Web-Publica-Nova/nova-ia/?embedded=1`; también permite minimizar, cerrar o abrir el chat completo.
+- El chat se publica desde este repositorio, sin cargar el frontend desde `Nova-APPS` ni exponer repositorios fuente.
+- `nova-ia/chat.js` reutiliza la sesión compartida Supabase Auth y llama a la Edge Function `nova-ia` con JWT obligatorio. La función se verificó activa en versión 49 con `verify_jwt=true`; el servidor decide roles y permisos.
+- El frontend usa únicamente la clave publishable. No se expone el backend FastAPI ni el panel administrativo de bots como chat público.
+- La ventana embebida no vuelve a montar el lanzador, y el ID de conversación se conserva temporalmente en `sessionStorage` separado por usuario.
+- Los cambios requieren CI/despliegue y una prueba real desde Android con sesión autenticada antes de declarar el chat E2E operativo.
