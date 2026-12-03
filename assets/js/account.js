@@ -14,6 +14,8 @@ style.textContent=`
 .nova-account{position:relative;z-index:11;display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
 .nova-account-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--cyan,#45d5df);background:var(--panel2,#14243a);color:var(--text,#edf4ff);display:grid;place-items:center;font-size:1.15rem;cursor:pointer}
 .nova-account-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nova-account-state{font-size:.78rem;font-weight:700;color:#a8b8ce;white-space:nowrap}
+.nova-account-state[data-active="true"]{color:#9ee5c0}
 .nova-account-panel{position:absolute;z-index:1200;right:0;top:calc(100% + 10px);width:min(390px,calc(100vw - 28px));max-height:min(78vh,720px);overflow:auto;padding:16px;border:1px solid var(--line,#263b56);border-radius:18px;background:#101d30;color:#edf4ff;box-shadow:0 18px 60px #000b}
 .nova-account-panel[hidden]{display:none}
 .nova-menu-section{padding:10px 0;border-bottom:1px solid #2b405d}.nova-menu-section:last-child{border:0}
@@ -49,7 +51,7 @@ body.nova-light main a{color:#2459a6}
 `;
 document.head.append(style);
 const host=document.createElement("div");host.className="nova-account";
-host.innerHTML=`<button class="nova-account-btn" type="button" aria-label="Abrir menú NOVA" title="Menú y cuenta">♙</button>
+host.innerHTML=`<button class="nova-account-btn" type="button" aria-label="Abrir menú NOVA" title="Menú y cuenta">♙</button><span class="nova-account-state" data-active="false" aria-live="polite">Comprobando sesión…</span>
 <section class="nova-account-panel" hidden aria-label="Menú y cuenta NOVA">
 <div class="nova-menu-section"><h2 class="nova-menu-title">Cuenta de usuario</h2><p class="nova-account-summary">Comprueba tu sesión.</p>
 <div class="nova-account-login" hidden><div class="nova-account-actions"><button type="button" class="nova-account-google">Iniciar sesión con Google</button></div></div>
@@ -67,8 +69,9 @@ panel.id="nova-account-panel";button.setAttribute("aria-controls",panel.id);butt
 function setPanelOpen(open){panel.hidden=!open;button.setAttribute("aria-expanded",String(open));}
 const pageNav=host.querySelector(".nova-menu-links[aria-label]");pages.forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.textContent=label;if(location.pathname.replace(/\/$/,"")===url.replace(/\/$/,""))a.setAttribute("aria-current","page");pageNav.append(a);});
 function currentPageReturnUrl(){const u=new URL(location.href);["code","error","error_code","error_description","access_token","refresh_token","type"].forEach(k=>u.searchParams.delete(k));return u.href;}
-function paint(session){const user=session?.user||null,meta=user?.user_metadata||{};button.textContent=user?(meta.full_name||meta.name||user.email||"U").trim().slice(0,1).toUpperCase():"♙";button.setAttribute("aria-label",user?"Abrir menú y cuenta de usuario":"Abrir menú e iniciar sesión");summary.textContent=user?(user.email||"Sesión iniciada"):"Inicia sesión para acceder a las funciones de tu cuenta.";form.hidden=!user;login.hidden=!!user;if(user){nameInput.value=meta.full_name||meta.name||"";avatarInput.value=meta.avatar_url||meta.picture||"";const avatar=meta.avatar_url||meta.picture;if(avatar&&/^https:\/\//i.test(avatar)){button.replaceChildren();const img=document.createElement("img");img.src=avatar;img.alt="";button.append(img);}}}
-async function refresh(){const {data,error}=await supabase.auth.getSession();if(error)status.textContent=error.message;paint(data?.session);}
+const accountState=host.querySelector(".nova-account-state");
+function paint(session){const user=session?.user||null,meta=user?.user_metadata||{};accountState.textContent=user?"Sesión activa":"Sesión no iniciada";accountState.dataset.active=String(!!user);button.textContent=user?(meta.full_name||meta.name||user.email||"U").trim().slice(0,1).toUpperCase():"♙";button.setAttribute("aria-label",user?"Sesión activa. Abrir menú y cuenta de usuario":"Sesión no iniciada. Abrir menú e iniciar sesión");summary.textContent=user?(user.email||"Sesión iniciada"):"Inicia sesión para acceder a las funciones de tu cuenta.";form.hidden=!user;login.hidden=!!user;if(user){nameInput.value=meta.full_name||meta.name||"";avatarInput.value=meta.avatar_url||meta.picture||"";const avatar=meta.avatar_url||meta.picture;if(avatar&&/^https:\/\//i.test(avatar)){button.replaceChildren();const img=document.createElement("img");img.src=avatar;img.alt="";button.append(img);}}else{button.textContent="♙";}}
+async function refresh(){accountState.textContent="Comprobando sesión…";const {data,error}=await supabase.auth.getSession();if(error){status.textContent="No se pudo recuperar la sesión: "+error.message;accountState.textContent="Error de sesión";accountState.dataset.active="false";return;}paint(data?.session);}
 button.addEventListener("click",()=>setPanelOpen(panel.hidden));
 const themeButton=host.querySelector(".nova-theme-toggle");
 function readSavedTheme(){try{return localStorage.getItem("nova-theme");}catch{return null;}}
@@ -79,7 +82,8 @@ applyTheme(readSavedTheme()||"dark");
 host.querySelector(".nova-account-google").addEventListener("click",async()=>{status.textContent="Abriendo Google…";const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:currentPageReturnUrl(),queryParams:{prompt:"select_account"}}});if(error)status.textContent=error.message;});
 host.querySelector(".nova-account-save").addEventListener("click",async()=>{const displayName=nameInput.value.trim(),avatarUrl=avatarInput.value.trim();if(avatarUrl&&!/^https:\/\//i.test(avatarUrl)){status.textContent="La imagen debe usar HTTPS.";return;}const {data,error}=await supabase.auth.updateUser({data:{full_name:displayName,avatar_url:avatarUrl||null}});if(error){status.textContent=error.message;return;}paint({user:data.user});status.textContent="Cuenta actualizada.";});
 host.querySelector(".nova-account-logout").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();status.textContent=error?error.message:"Sesión cerrada.";if(!error)paint(null);});
-supabase.auth.onAuthStateChange((_event,session)=>{paint(session);if(session&&new URLSearchParams(location.search).has("code")){const u=new URL(location.href);u.searchParams.delete("code");history.replaceState({},document.title,u.pathname+u.search+u.hash);}});
-refresh().catch(e=>{status.textContent=e.message;});
+supabase.auth.onAuthStateChange((event,session)=>{paint(session);if(event==="SIGNED_IN")status.textContent="Inicio de sesión completado.";else if(event==="SIGNED_OUT")status.textContent="Sesión cerrada.";if(session&&new URLSearchParams(location.search).has("code")){const u=new URL(location.href);u.searchParams.delete("code");history.replaceState({},document.title,u.pathname+u.search+u.hash);}});
+refresh().catch(e=>{status.textContent="No se pudo recuperar la sesión: "+e.message;accountState.textContent="Error de sesión";accountState.dataset.active="false";});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh().catch(e=>{status.textContent=e.message;});});
 document.addEventListener("click",e=>{if(!host.contains(e.target))setPanelOpen(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){setPanelOpen(false);button.focus();}});
