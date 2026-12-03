@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08111f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08111f"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="NOVA IA: ventana de conversación con la inteligencia artificial del ecosistema NOVA.">
-<title>NOVA IA · Chat</title><link rel="stylesheet" href="../assets/css/site.css"><link rel="icon" href="../assets/icons/nova-ia.svg" type="image/svg+xml">
+<title>NOVA IA · Chat</title><link rel="stylesheet" href="../assets/css/site.css"><link rel="icon" href="../assets/icons/nova-ia.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/nova-assistant-launcher.css">
 <style>
 .chat-shell{max-width:900px;margin:28px auto;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
 .chat-log{display:flex;flex-direction:column;gap:12px;min-height:260px;max-height:55vh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
@@ -15,20 +15,20 @@
 .chat-compose button,.chat-login button{padding:12px 18px;border:0;border-radius:12px;background:var(--accent,#6558e8);color:white;font-weight:750}
 .chat-status{min-height:1.5em;color:var(--muted);font-size:.9rem}
 .chat-login{padding:20px;border:1px solid var(--line);border-radius:14px}
-.chat-login[hidden],#chatApp[hidden]{display:none}
+.chat-login[hidden],#chatApp[hidden]{display:none}\n.chat-message.error{border:1px solid #c65b67}\n#chatSend:focus-visible,#chatLoginButton:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\nbody.is-embedded{margin:0}\nbody.is-embedded header,body.is-embedded footer,body.is-embedded .skip-link,body.is-embedded main>.eyebrow,body.is-embedded main>h1,body.is-embedded main>.lead{display:none!important}\nbody.is-embedded main#contenido{width:100%;max-width:none;margin:0;padding:0}\nbody.is-embedded .chat-shell{max-width:none;min-height:100dvh;height:100dvh;margin:0;padding:12px;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column}\nbody.is-embedded .chat-log{flex:1;min-height:0;max-height:none}\nbody.is-embedded #chatLogin{margin:auto}
 @media(max-width:600px){.chat-compose{grid-template-columns:1fr}.chat-compose button{width:100%}.chat-shell{padding:12px}.chat-log{max-height:52vh}}
 </style>
 </head>
 <body data-site="ia"><a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header><div class="wrap bar"><a class="brand" href="/Web-Publica-Nova/"><span class="mark">IA</span><span>NOVA · CHAT</span></a><nav class="nav" aria-label="Proyectos"><a href="/Web-Publica-Nova/nova-apps/">Nova Apps</a><a href="/Web-Publica-Nova/nova-ecommerce/">Nova E-commerce</a><a href="/Web-Publica-Nova/nova-bank/">Nova Bank</a><a href="/Web-Publica-Nova/nova-novels/">Nova Novels</a><a href="/Web-Publica-Nova/nova-nexus/">Nova Nexus</a><a href="/Web-Publica-Nova/noticias-nova/">Noticias Nova</a><a href="/Web-Publica-Nova/nova-chat/">Nova Chat</a><a href="/Web-Publica-Nova/multimedia-nova/">Multimedia Nova</a><a href="/Web-Publica-Nova/nova-ia/" aria-current="page">Nova IA</a><a href="/Web-Publica-Nova/#donaciones">Donaciones</a></nav></div></header>
-<main id="contenido" class="wrap detail"><p class="eyebrow">Asistente conversacional</p><h1>NOVA IA</h1><p class="lead">Una ventana de chat para conversar con NOVA IA. La administración del ecosistema se encuentra exclusivamente en Nova Nexus.</p>
+<main id="contenido" class="wrap detail"><p class="eyebrow">Asistente conversacional</p><h1>NOVA IA</h1><p class="lead">Una ventana para conversar y enviar instrucciones a NOVA IA. La identidad y los permisos de cada acción se validan en el servidor.</p>
 <section class="chat-shell">
-<section id="chatLogin" class="chat-login"><h2>Iniciar sesión</h2><p>La conversación web requiere la cuenta propietaria autorizada mientras el acceso multiusuario se habilita en el servicio.</p><button id="chatLoginButton" type="button">Continuar con Google</button></section>
+<section id="chatLogin" class="chat-login"><h2>Iniciar sesión</h2><p>Inicia sesión con tu cuenta NOVA. Las funciones disponibles dependen de los permisos asignados a tu cuenta.</p><button id="chatLoginButton" type="button">Continuar con Google</button></section>
 <section id="chatApp" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><p id="chatAccount" class="muted"></p><button id="chatLogoutButton" class="secondary" type="button">Cerrar sesión</button></div>
 <div id="chatLog" class="chat-log" role="log" aria-live="polite"><div class="chat-message assistant">Hola. Soy NOVA IA. ¿En qué puedo ayudarte?</div></div>
 <form id="chatForm" class="chat-compose"><textarea id="chatInput" maxlength="20000" required placeholder="Escribe tu mensaje…" aria-label="Mensaje para NOVA IA"></textarea><button id="chatSend" type="submit">Enviar</button></form></section>
 <p id="chatStatus" class="chat-status" role="status" aria-live="polite">Verificando sesión…</p>
 </section></main>
 <footer><div class="wrap foot"><span>© NOVA · Ventana de conversación</span><span><a href="../nova-nexus/">Administración y ecosistema: Nova Nexus</a></span></div></footer>
-<script src="../assets/js/site-navigation.js" defer></script><script type="module" src="./chat.js"></script>
+<script src="../assets/js/site-navigation.js" defer></script><script type="module" src="./chat.js"></script><script src="../assets/js/nova-assistant-launcher.js" defer></script>
 </body></html>
