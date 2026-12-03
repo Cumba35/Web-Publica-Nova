@@ -298,6 +298,49 @@ if public_ia_page.is_file():
         errors.append("nova-ia/index.html: missing the NOVA IA chat interface.")
     if "admin-bots.htm" in ia_html or "admin-center" in ia_html:
         errors.append("nova-ia/index.html: administrative links must be removed from the chat-only page.")
+    if 'assets/css/nova-assistant-launcher.css' not in ia_html or 'assets/js/nova-assistant-launcher.js' not in ia_html:
+        errors.append("nova-ia/index.html: missing the global NOVA IA launcher resources.")
+if chat_script.is_file():
+    chat_js = chat_script.read_text(encoding="utf-8")
+    for token in ('/functions/v1/nova-ia', 'Authorization', 'NOVA_SUPABASE_KEY', 'mode: "chat"'):
+        if token not in chat_js:
+            errors.append(f"nova-ia/chat.js: missing authenticated Edge Function integration token {token!r}.")
+launcher_script = ROOT / "assets/js/nova-assistant-launcher.js"
+if launcher_script.is_file():
+    launcher_js = launcher_script.read_text(encoding="utf-8")
+    if '/Web-Publica-Nova/nova-ia/?embedded=1' not in launcher_js:
+        errors.append("Global NOVA IA launcher does not open the embedded central chat route.")
+for page in pages:
+    if page.resolve() == public_ia_page.resolve():
+        continue
+    parser = PageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    if not any(src.lstrip("./").endswith("assets/js/nova-assistant-launcher.js") for src in parser.scripts):
+        errors.append(f"{page.relative_to(ROOT)}: missing global NOVA IA chat launcher.")
+
+
+# Validate the global NOVA IA chat launcher and authenticated Edge Function client.
+if public_ia_page.is_file():
+    ia_html = public_ia_page.read_text(encoding="utf-8")
+    if 'assets/css/nova-assistant-launcher.css' not in ia_html or 'assets/js/nova-assistant-launcher.js' not in ia_html:
+        errors.append("nova-ia/index.html: missing the global NOVA IA launcher resources.")
+if chat_script.is_file():
+    chat_js = chat_script.read_text(encoding="utf-8")
+    for token in ('/functions/v1/nova-ia', 'Authorization', 'NOVA_SUPABASE_KEY', 'mode: "chat"'):
+        if token not in chat_js:
+            errors.append(f"nova-ia/chat.js: missing authenticated Edge Function integration token {token!r}.")
+launcher_script = ROOT / "assets/js/nova-assistant-launcher.js"
+if launcher_script.is_file():
+    launcher_js = launcher_script.read_text(encoding="utf-8")
+    if '/Web-Publica-Nova/nova-ia/?embedded=1' not in launcher_js:
+        errors.append("Global NOVA IA launcher does not open the embedded central chat route.")
+for page in pages:
+    if page.resolve() == public_ia_page.resolve():
+        continue
+    parser = PageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    if not any(src.lstrip("./").endswith("assets/js/nova-assistant-launcher.js") for src in parser.scripts):
+        errors.append(f"{page.relative_to(ROOT)}: missing global NOVA IA chat launcher.")
 
 if errors:
     print("NOVA public site validation FAILED")
