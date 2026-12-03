@@ -1,4 +1,4 @@
-/* Lanzador informativo público de NOVA IA. No representa un chat activo. */
+/* Lanzador flotante para abrir la ventana de chat de NOVA IA. */
 #nova-ia-public-launcher {
   position: fixed;
   right: 18px;
