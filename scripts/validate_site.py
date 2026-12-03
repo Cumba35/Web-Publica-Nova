@@ -254,27 +254,50 @@ if account_controller.is_file() and '["Nova Social","/Web-Publica-Nova/nova-soci
     errors.append("assets/js/account.js: Nova Social is missing from the global page menu.")
 
 
-# Private NOVA IA bot panel: publish the route, but never index it.
+# NOVA Nexus owns the single private administration entry point.
+admin_page = ROOT / "nova-nexus" / "admin-center.htm"
+admin_script = ROOT / "nova-nexus" / "admin-center.js"
+for required_file in (admin_page, admin_script):
+    if not required_file.is_file():
+        errors.append(f"Missing NOVA Nexus administration asset: {required_file.relative_to(ROOT)}")
+if admin_page.is_file():
+    admin_html = admin_page.read_text(encoding="utf-8")
+    if 'name="robots" content="noindex,nofollow,noarchive"' not in admin_html:
+        errors.append("nova-nexus/admin-center.htm: private administration page must remain noindex.")
+    if './admin-center.js' not in admin_html or '../assets/js/site-navigation.js' not in admin_html:
+        errors.append("nova-nexus/admin-center.htm: missing administration script or shared navigation.")
+nexus_page = ROOT / "nova-nexus" / "index.html"
+if nexus_page.is_file() and './admin-center.htm' not in nexus_page.read_text(encoding="utf-8"):
+    errors.append("nova-nexus/index.html: missing central administration entry point.")
 private_bot_page = ROOT / "nova-ia" / "admin-bots.htm"
 private_bot_core = ROOT / "nova-ia" / "admin-core.js"
 private_bot_js = ROOT / "nova-ia" / "js" / "nova" / "admin-bots.js"
 private_bot_css = ROOT / "nova-ia" / "css" / "admin.css"
 for required_file in (private_bot_page, private_bot_core, private_bot_js, private_bot_css):
     if not required_file.is_file():
-        errors.append(f"Missing private NOVA IA bot panel asset: {required_file.relative_to(ROOT)}")
+        errors.append(f"Missing private bot management asset: {required_file.relative_to(ROOT)}")
 if private_bot_page.is_file():
     private_html = private_bot_page.read_text(encoding="utf-8")
     if 'name="robots" content="noindex,nofollow,noarchive"' not in private_html:
-        errors.append("nova-ia/admin-bots.htm: private panel must remain noindex.")
+        errors.append("nova-ia/admin-bots.htm: private bot panel must remain noindex.")
     if './js/nova/admin-bots.js' not in private_html or './css/admin.css' not in private_html:
-        errors.append("nova-ia/admin-bots.htm: missing panel script or stylesheet.")
+        errors.append("nova-ia/admin-bots.htm: missing bot panel script or stylesheet.")
     if '../assets/js/site-navigation.js' not in private_html:
         errors.append("nova-ia/admin-bots.htm: missing shared NOVA navigation/account loader.")
+if sitemap_file.is_file() and ("nova-ia/admin-bots.htm" in sitemap_file.read_text(encoding="utf-8") or "nova-nexus/admin-center.htm" in sitemap_file.read_text(encoding="utf-8")):
+    errors.append("sitemap.xml: private administration routes must not be indexed.")
+
+# NOVA IA is a chat-only surface; all administration entry points belong to Nova Nexus.
+chat_script = ROOT / "nova-ia" / "chat.js"
+if not chat_script.is_file():
+    errors.append("Missing nova-ia/chat.js.")
 public_ia_page = ROOT / "nova-ia" / "index.html"
-if public_ia_page.is_file() and './admin-bots.htm' not in public_ia_page.read_text(encoding="utf-8"):
-    errors.append("nova-ia/index.html: missing private bot panel entry point.")
-if sitemap_file.is_file() and "nova-ia/admin-bots.htm" in sitemap_file.read_text(encoding="utf-8"):
-    errors.append("sitemap.xml: private bot panel must not be indexed.")
+if public_ia_page.is_file():
+    ia_html = public_ia_page.read_text(encoding="utf-8")
+    if './chat.js' not in ia_html or 'id="chatForm"' not in ia_html:
+        errors.append("nova-ia/index.html: missing the NOVA IA chat interface.")
+    if "admin-bots.htm" in ia_html or "admin-center" in ia_html:
+        errors.append("nova-ia/index.html: administrative links must be removed from the chat-only page.")
 
 if errors:
     print("NOVA public site validation FAILED")
