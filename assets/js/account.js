@@ -84,16 +84,7 @@ host.querySelector(".nova-account-save").addEventListener("click",async()=>{cons
 host.querySelector(".nova-account-logout").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();status.textContent=error?error.message:"Sesión cerrada.";if(!error)paint(null);});
 supabase.auth.onAuthStateChange((event,session)=>{paint(session);if(event==="SIGNED_IN")status.textContent="Inicio de sesión completado.";else if(event==="SIGNED_OUT")status.textContent="Sesión cerrada.";if(session&&new URLSearchParams(location.search).has("code")){const u=new URL(location.href);u.searchParams.delete("code");history.replaceState({},document.title,u.pathname+u.search+u.hash);}});
 async function initializeAuth(){
-  const params=new URLSearchParams(location.search);
-  const code=params.get("code");
-  if(code){
-    status.textContent="Verificando el acceso de Google…";
-    const {data,error}=await supabase.auth.exchangeCodeForSession(code);
-    if(error){status.textContent="No se pudo completar la sesión: "+error.message;accountState.textContent="Error de sesión";accountState.dataset.active="false";return;}
-    const u=new URL(location.href);u.searchParams.delete("code");history.replaceState({},document.title,u.pathname+u.search+u.hash);
-    paint(data?.session);
-    status.textContent="Inicio de sesión completado.";
-  }
+  // El cliente común procesa el código OAuth PKCE; no intercambiarlo otra vez aquí.
   await refresh();
 }
 initializeAuth().catch(e=>{status.textContent="No se pudo recuperar la sesión: "+e.message;accountState.textContent="Error de sesión";accountState.dataset.active="false";});
