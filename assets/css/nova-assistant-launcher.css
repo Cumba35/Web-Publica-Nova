@@ -1,40 +1,44 @@
-/* Lanzador flotante para abrir la ventana de chat de NOVA IA. */
+/* Lanzador y ventana global del chat NOVA IA, publicados desde Web-Publica-Nova. */
 #nova-ia-public-launcher {
-  position: fixed;
-  right: 18px;
-  bottom: 20px;
-  z-index: 2100;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 54px;
-  padding: 8px 16px 8px 9px;
-  border: 1px solid var(--accent, #6558e8);
-  border-radius: 999px;
-  color: var(--text, #fff);
-  background: var(--surface, #101a2b);
-  box-shadow: 0 5px 22px #0004;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
+  position:fixed;right:18px;bottom:20px;z-index:2100;
+  display:inline-flex;align-items:center;gap:9px;min-height:58px;
+  padding:7px 15px 7px 8px;border:1px solid var(--accent,#6558e8);
+  border-radius:999px;color:var(--text,#fff);
+  background:var(--surface,#101a2b);box-shadow:0 5px 22px #0005;
+  font:inherit;font-weight:750;cursor:pointer;
 }
-#nova-ia-public-launcher .nova-ia-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 50%;
-  color: #fff;
-  background: var(--accent, #6558e8);
-  letter-spacing: .02em;
+#nova-ia-public-launcher img { width:40px;height:40px;object-fit:contain;border-radius:50%; }
+#nova-ia-public-launcher:focus-visible,
+.nova-ia-chat-window button:focus-visible,
+.nova-ia-chat-window a:focus-visible { outline:3px solid var(--accent,#6558e8);outline-offset:3px; }
+.nova-ia-chat-window {
+  position:fixed;right:18px;bottom:90px;z-index:2099;
+  display:flex;flex-direction:column;width:min(440px,calc(100vw - 24px));
+  height:min(720px,calc(100dvh - 112px));min-height:360px;
+  overflow:hidden;border:1px solid var(--line,#263b56);border-radius:20px;
+  background:var(--surface,#101a2b);box-shadow:0 16px 48px #0008;
 }
-#nova-ia-public-launcher:focus-visible {
-  outline: 3px solid var(--accent, #6558e8);
-  outline-offset: 4px;
+.nova-ia-chat-window[hidden] { display:none!important; }
+.nova-ia-chat-window-header {
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:9px 12px;color:var(--text,#fff);
+  border-bottom:1px solid var(--line,#263b56);
 }
-@media (max-width: 650px) {
-  #nova-ia-public-launcher { right: 14px; bottom: 14px; }
+.nova-ia-chat-window-actions { display:flex;align-items:center;gap:7px; }
+.nova-ia-chat-window-actions a,.nova-ia-chat-window-actions button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  padding:6px 10px;border:1px solid var(--line,#263b56);border-radius:9px;
+  color:var(--text,#fff);background:var(--bg,#08111f);font:inherit;
+  font-size:.82rem;text-decoration:none;cursor:pointer;
 }
-@media (prefers-reduced-motion: reduce) {
-  #nova-ia-public-launcher { transition: none; }
+.nova-ia-chat-window-actions button { min-width:36px;font-size:1.2rem; }
+.nova-ia-chat-window iframe { flex:1;width:100%;height:100%;min-height:0;border:0;background:transparent; }
+@media(max-width:650px) {
+  #nova-ia-public-launcher { right:13px;bottom:14px;min-height:54px; }
+  .nova-ia-chat-window {
+    right:0;bottom:0;width:100vw;height:100dvh;max-height:100dvh;
+    min-height:0;border-radius:0;border:0;
+  }
+  .nova-ia-chat-window-header { padding:8px 12px; }
 }
+@media(prefers-reduced-motion:reduce) { .nova-ia-chat-window { scroll-behavior:auto; } }
