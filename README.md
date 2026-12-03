@@ -183,3 +183,10 @@ La comparación previa confirmó que `assets/js/supabase-client.js` y este READM
 El usuario confirmó que, después de corregir la clave publishable de Supabase en `assets/js/supabase-client.js`, NOVA IA pudo iniciar sesión correctamente. El workflow canónico `Deploy Web Publica Nova` para el commit `3d9a06d855ea0578457a32f55d7a9c7e69b03f6e` terminó con conclusión `success` (run 333). La auditoría separada de Gitleaks terminó en `failure` porque clasificó la clave publishable pública del frontend como `generic-api-key`; no identificó una clave `service_role` ni una credencial secreta. Este hallazgo queda pendiente de tratar mediante configuración segura del escáner.
 
 La autenticación inicial queda confirmada por el reporte del usuario. Aún falta verificar persistencia tras recargar/cerrar y volver a abrir la página, así como comprobar autorización y endpoints antes de habilitar el chat público. Mantener el chat público deshabilitado hasta completar esas pruebas.
+
+
+## NOVA IA — persistencia de sesión confirmada — 2026-12-03 03:03 UTC
+
+Después de la confirmación inicial del inicio de sesión, el usuario informó que la sesión de NOVA IA se mantiene activa tras recargar/volver a abrir la página. Esto confirma la persistencia de la sesión en la prueba interactiva realizada desde su navegador/dispositivo.
+
+La autenticación y su persistencia quedan confirmadas según la prueba reportada por el usuario. Aún no se consideran validados la autorización de todas las operaciones, los endpoints protegidos, ni la seguridad completa del backend. La interfaz pública de chat debe permanecer deshabilitada hasta completar esas comprobaciones. Sigue pendiente resolver el falso positivo de Gitleaks para la clave publishable pública mediante una excepción precisa y segura, sin excluir el archivo completo ni debilitar el escaneo.
