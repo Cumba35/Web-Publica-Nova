@@ -169,3 +169,10 @@ Los cambios se aplicaron en ambas copias públicas y se verificaron SHA idéntic
 - `assets/js/supabase-client.js`: `d0c201c7540540786f9af39c1f31b1ed772bc765`
 
 El código OAuth compartido por el usuario es de un solo uso y de corta duración; no debe reutilizarse. Tras la publicación, debe iniciar un flujo Google nuevo en el mismo navegador/dispositivo que inició la autorización PKCE. La sesión visible aún requiere prueba de extremo a extremo.
+
+
+## NOVA IA — corrección de clave pública Supabase — 2026-12-03
+
+El usuario reportó el error de autenticación `Invalid API key`. Se consultaron las claves publishable activas del proyecto Supabase `suirbghmnuxixktzkrze` y se comparó el valor configurado en `assets/js/supabase-client.js`. La clave del frontend tenía una diferencia de un carácter respecto de la clave publishable activa. Se corrigió el valor en el cliente compartido. No se modificó ni publicó ninguna clave secreta o `service_role`.
+
+La comparación previa confirmó que `assets/js/supabase-client.js` y este README eran idénticos en ambas copias antes del cambio. La corrección se aplicó en ambos repositorios. Pendiente: comprobar los SHA posteriores, confirmar el despliegue del repositorio canónico `Cumba35/Web-Publica-Nova` y repetir el inicio de sesión Google para validar la sesión de extremo a extremo. El chat público permanece deshabilitado hasta superar esa prueba.
