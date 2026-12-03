@@ -254,6 +254,23 @@ if account_controller.is_file() and '["Nova Social","/Web-Publica-Nova/nova-soci
     errors.append("assets/js/account.js: Nova Social is missing from the global page menu.")
 
 
+# All NOVA web surfaces must share one persistent Supabase Auth client.
+auth_client_file = ROOT / "assets" / "js" / "supabase-client.js"
+account_script = ROOT / "assets" / "js" / "account.js"
+admin_core_file = ROOT / "nova-ia" / "admin-core.js"
+if auth_client_file.is_file():
+    auth_client_source = auth_client_file.read_text(encoding="utf-8")
+    if "persistSession: true" not in auth_client_source or "autoRefreshToken: true" not in auth_client_source or "detectSessionInUrl: true" not in auth_client_source:
+        errors.append("assets/js/supabase-client.js: persistent sessions, automatic refresh and OAuth callback detection must remain enabled.")
+if admin_core_file.is_file():
+    admin_core_source = admin_core_file.read_text(encoding="utf-8")
+    if '../assets/js/supabase-client.js' not in admin_core_source or 'createClient(' in admin_core_source:
+        errors.append("nova-ia/admin-core.js: must reuse the shared Supabase browser client, not create a second auth client.")
+if account_script.is_file():
+    account_source = account_script.read_text(encoding="utf-8")
+    if 'exchangeCodeForSession(' in account_source:
+        errors.append("assets/js/account.js: OAuth PKCE code must be handled once by the shared Supabase client.")
+
 # NOVA Nexus owns the single private administration entry point.
 admin_page = ROOT / "nova-nexus" / "admin-center.htm"
 admin_script = ROOT / "nova-nexus" / "admin-center.js"
