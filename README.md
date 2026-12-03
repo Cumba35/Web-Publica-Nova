@@ -151,3 +151,11 @@ No publicar repositorios fuente completos, archivos `.env`, claves, tokens, dato
 - El servicio conserva el dominio `https://nova-ia-api-production.up.railway.app/`.
 - Este resultado confirma el despliegue, pero no equivale a una prueba de `/health`, autenticación multiusuario ni conversación web. La interfaz pública de chat continúa deshabilitada hasta completar esas pruebas.
 - La autenticación Google/Supabase sigue pendiente de comprobar con una sesión real y de confirmar las URL de redirección autorizadas.
+
+## NOVA account session indicator — 2026-12-03
+
+Supabase Auth logs confirmed a successful Google login event and a successful /callback response (HTTP 302) for the account test on 2026-12-03. The issue reported was that the public site's account control did not visibly indicate the active session.
+
+Updated `assets/js/account.js` to display a persistent session status beside the account button, refresh the session when the page becomes visible, and provide clearer status/error feedback. This is a frontend presentation/recovery improvement; it does not by itself certify a full security review or authorize enabling the public NOVA IA chat.
+
+The change was applied to both repository copies and their file blob SHA was verified identical: `0f3d80ff0b776ce4ccb0369a69bd66dda87cf43a`.
