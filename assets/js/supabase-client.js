@@ -7,7 +7,7 @@ export const supabase = createClient(NOVA_SUPABASE_URL, NOVA_SUPABASE_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: true,
+    detectSessionInUrl: false,
     flowType: "pkce"
   }
 });
