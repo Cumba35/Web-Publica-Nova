@@ -7,10 +7,10 @@ export const supabase = createClient(NOVA_SUPABASE_URL, NOVA_SUPABASE_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: true,
     flowType: "pkce"
   }
 });
 
-// Reuse exactly one browser client per page to avoid competing auth locks.
+// Single shared browser client for account, chat and administration. OAuth PKCE callbacks are handled here.
 if (typeof window !== "undefined") window.NOVA_SUPABASE = supabase;
