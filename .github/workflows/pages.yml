@@ -27,6 +27,8 @@ jobs:
         run: node --input-type=module --check < assets/js/social-feed.js
       - name: Check private NOVA IA bot panel JavaScript syntax
         run: |
+          node --input-type=module --check < assets/js/supabase-client.js
+          node --input-type=module --check < assets/js/account.js
           node --input-type=module --check < nova-ia/admin-core.js
           node --input-type=module --check < nova-ia/js/nova/admin-bots.js
           node --input-type=module --check < nova-ia/chat.js
