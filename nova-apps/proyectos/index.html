@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="Explora, crea y comparte proyectos de usuarios en Nova Apps.">
+  <title>Proyectos de la comunidad · Nova Apps</title>
+  <link rel="canonical" href="https://cumba35.github.io/Web-Publica-Nova/nova-apps/proyectos/">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="./css/proyectos.css">
+<link rel="stylesheet" href="../../assets/css/nova-assistant-launcher.css">
+</head>
+<body data-site="apps-projects">
+  <header><div class="wrap bar"><a class="brand" href="/Web-Publica-Nova/"><span class="mark">NA</span><span>NOVA · COMUNIDAD</span></a><nav class="nav" aria-label="Proyectos"><a href="/Web-Publica-Nova/">Inicio</a><a href="../">Nova Apps</a><a href="../../nova-nexus/#colabora">Colabora</a><a href="./" aria-current="page">Proyectos</a><a class="donate-link" href="/Web-Publica-Nova/#donaciones">Donaciones</a></nav></div></header>
+
+  <main class="projects-wrap">
+    <section class="projects-hero">
+      <p class="eyebrow">COMUNIDAD NOVA</p>
+      <h1>Proyectos de usuarios</h1>
+      <p>Explora proyectos públicos, administra tus creaciones privadas y solicita forks vinculados al repositorio original que admitan colaboración.</p>
+      <div class="projects-hero-note">Este espacio está separado de las aplicaciones y módulos oficiales de Nova Apps.</div>
+      <button id="publications-button" class="primary-button" type="button" aria-controls="public-section" aria-expanded="false">Publicaciones</button>
+    </section>
+
+    <section class="projects-section" id="public-section" hidden>
+      <div class="section-heading">
+        <div><h2>Publicaciones</h2><p>Explora las publicaciones públicas y oficiales de Nova.</p></div>
+        <span id="public-count" class="count">Cargando…</span>
+      </div>
+      <div class="publication-tabs" role="group" aria-label="Tipo de publicaciones">
+        <button type="button" class="publication-tab is-active" data-publication-filter="public" aria-pressed="true">Públicas</button>
+        <button type="button" class="publication-tab" data-publication-filter="official" aria-pressed="false">Oficiales</button>
+        <button type="button" class="publication-tab" data-publication-filter="all" aria-pressed="false">Todas</button>
+      </div>
+      <div class="project-filters">
+        <input id="project-search" type="search" placeholder="Buscar por nombre o descripción" aria-label="Buscar proyectos">
+        <select id="function-filter" aria-label="Filtrar por función">
+          <option value="">Todas las funciones</option><option>Productividad</option><option>Finanzas</option><option>Conectividad y Redes</option><option>Programación</option><option>Educación</option><option>Seguridad</option><option>Administración</option><option>Entretenimiento</option><option>Otros</option>
+        </select>
+        <select id="sort-filter" aria-label="Ordenar proyectos"><option value="updated">Más recientes</option><option value="name">Nombre</option><option value="type">Tipo</option><option value="function">Función</option></select>
+        <select id="type-filter" aria-label="Filtrar por tipo">
+          <option value="">Todos los tipos</option>
+          <option value="proyecto">Proyectos</option>
+          <option value="aplicacion">Aplicaciones</option>
+          <option value="modulo">Módulos</option>
+          <option value="modelo">Modelos</option>
+          <option value="otro">Otros</option>
+        </select>
+      </div>
+      <div id="public-projects" class="project-grid" aria-live="polite">
+        <div class="empty-card">Cargando proyectos públicos…</div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="my-section">
+      <div class="section-heading">
+        <div><h2>Mis proyectos</h2><p>Gestiona la visibilidad, archivos, función y confirmación de finalización.</p></div>
+        <span id="my-count" class="count">Inicia sesión</span>
+      </div>
+      <div id="auth-required" class="empty-card">
+        Para crear proyectos y gestionar tus repositorios, <a href="../">inicia sesión en Nova Apps</a>.
+      </div>
+      <div id="my-projects" class="project-grid" hidden></div>
+    </section>
+
+    <section class="projects-section" id="admin-section" hidden>
+      <div class="section-heading"><div><h2>Administración de proyectos de usuarios</h2><p>Vista de propietario y administradores autorizados. Permite revisar los proyectos y su visibilidad.</p></div><span id="admin-count" class="count"></span></div>
+      <div id="admin-projects" class="project-grid"></div>
+    </section>
+
+    <section class="projects-section" id="create-section">
+      <div class="section-heading"><div><h2>Crear un proyecto</h2><p>Elige si será público o privado. Puedes cambiarlo después.</p></div></div>
+      <form id="create-project-form" class="create-form" hidden>
+        <div class="form-grid">
+          <label>Nombre del proyecto<input name="title" required maxlength="160" placeholder="Mi aplicación"></label>
+          <label>Tipo<select name="creation_type"><option value="proyecto">Proyecto</option><option value="aplicacion">Aplicación</option><option value="modulo">Módulo</option><option value="modelo">Modelo</option><option value="otro">Otro</option></select></label>
+        </div>
+        <div class="form-grid"><label>Función principal<input name="function_name" required maxlength="80" placeholder="Ej. Gestión de inventario"></label><label>Categoría funcional<select name="function_category"><option>Otros</option><option>Productividad</option><option>Finanzas</option><option>Conectividad y Redes</option><option>Programación</option><option>Educación</option><option>Seguridad</option><option>Administración</option><option>Entretenimiento</option></select></label></div>
+        <label>Descripción<textarea name="description" maxlength="5000" rows="3" placeholder="Describe el objetivo del proyecto"></textarea></label>
+        <div class="form-grid">
+          <label>Visibilidad<select name="visibility"><option value="private">Privado</option><option value="public">Público</option></select></label>
+          <label>Licencia o permiso<input name="license" maxlength="100" value="UNLICENSED" placeholder="MIT, Apache-2.0…"></label>
+        </div>
+        <label>Repositorio GitHub público (opcional)<input name="repository_url" type="url" placeholder="https://github.com/usuario/repositorio"></label>
+        <label>README / documentación<textarea name="readme" rows="5" maxlength="100000" placeholder="# Mi proyecto&#10;Descripción, instalación, uso y requisitos…"></textarea></label>
+        <label class="file-field">Archivos del proyecto<input name="files" type="file" multiple></label><p class="form-help">Límite actual: 50 MiB por archivo. No subas contraseñas, claves privadas ni archivos .env.</p>
+        <label>Imagen de muestra del producto (desde el dispositivo)<input name="sample_image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label>O ruta de una imagen ya guardada en el repositorio GitHub<input name="repository_image_path" maxlength="240" placeholder="assets/preview.png"></label>
+        <p class="form-help">NOVA IA comprobará si la imagen representa este producto. Solo las imágenes aprobadas se mostrarán públicamente.</p>
+        <label class="check-row"><input name="allow_copy_requests" type="checkbox" checked><span>Permitir que otros usuarios soliciten un fork vinculado si el proyecto es público.</span></label>
+        <p class="form-help">Los forks conservan el vínculo con el repositorio original. Tú decides si autorizas cada solicitud; GitHub debe estar conectado para crear el fork.</p>
+        <button class="primary-button" type="submit">Crear proyecto</button>
+      </form>
+      <p id="create-status" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="projects-section" id="requests-section">
+      <div class="section-heading"><div><h2>Solicitudes de copia</h2><p>Revisa las solicitudes recibidas y las que has enviado.</p></div></div>
+      <div id="copy-requests" class="request-list">
+        <div class="empty-card">Inicia sesión para consultar las solicitudes.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="projects-footer">Nova Apps · Repositorios de usuarios · Separados del catálogo oficial · <a class="nova-nexus-link" href="../../nova-nexus/#colabora" aria-label="Ir a Nova Nexus">Colabora en NOVA</a></footer>
+  <script type="module" src="./js/proyectos.js"></script>
+<script src="../../assets/js/site-navigation.js" defer></script>
+<script src="../../assets/js/nova-assistant-launcher.js" defer></script>
+</body>
+</html>
