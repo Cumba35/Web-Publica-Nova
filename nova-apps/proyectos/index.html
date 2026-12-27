@@ -80,7 +80,7 @@
         <label>Descripción<textarea name="description" maxlength="5000" rows="3" placeholder="Describe el objetivo del proyecto"></textarea></label>
         <div class="form-grid">
           <label>Visibilidad<select name="visibility"><option value="private">Privado</option><option value="public">Público</option></select></label>
-          <label>Licencia o permiso<input name="license" maxlength="100" value="UNLICENSED" placeholder="MIT, Apache-2.0…"></label>
+          <label>Licencia o permiso<input name="license" maxlength="100" value="UNLICENSED" required placeholder="MIT, Apache-2.0, GPL-3.0…"></label><p class="form-help">Los proyectos públicos necesitan una licencia o permiso explícito. UNLICENSED solo se admite para proyectos privados.</p>
         </div>
         <label>Repositorio GitHub público (opcional)<input name="repository_url" type="url" placeholder="https://github.com/usuario/repositorio"></label>
         <label>README / documentación<textarea name="readme" rows="5" maxlength="100000" placeholder="# Mi proyecto&#10;Descripción, instalación, uso y requisitos…"></textarea></label>
