@@ -67,7 +67,7 @@ jobs:
           PAGES_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          routes=("" "nova-apps/" "nova-ecommerce/" "nova-bank/" "nova-novels/" "nova-nexus/" "noticias-nova/" "nova-chat/" "multimedia-nova/" "nova-ia/" "nova-ia/admin-bots.htm" "nova-nexus/admin-center.htm" "nova-social/" "futbol-nova/")
+          routes=("" "nova-apps/" "nova-ecommerce/" "nova-bank/" "nova-novels/" "nova-nexus/" "noticias-nova/" "nova-chat/" "multimedia-nova/" "nova-ia/" "nova-ia/admin-bots.htm" "nova-nexus/admin-center.htm" "nova-social/" "nova-engine/" "futbol-nova/")
           for route in "${routes[@]}"; do
             url="${PAGES_URL}${route}"
             success=0
