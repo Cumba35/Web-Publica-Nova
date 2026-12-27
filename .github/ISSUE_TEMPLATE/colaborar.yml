@@ -1,0 +1,77 @@
+name: Solicitud de colaboración NOVA
+description: Solicita participar en un proyecto NOVA y recibir una invitación de colaborador en GitHub.
+title: "Colaboración NOVA: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por querer colaborar con NOVA.
+
+        Esta solicitud se publica como un issue en el repositorio público Web-Publica-Nova. No incluyas correo personal, contraseñas, tokens, documentos de identidad ni otra información privada.
+
+        **Importante:** enviar esta solicitud no concede acceso automáticamente. El equipo revisará tu perfil y, si aprueba la colaboración, enviará una invitación de GitHub al repositorio correspondiente. Debes aceptar la invitación en GitHub para convertirte en colaborador.
+  - type: input
+    id: project
+    attributes:
+      label: Proyecto NOVA
+      description: Nombre exacto del proyecto al que deseas unirte.
+      placeholder: NOVA Engine
+    validations:
+      required: true
+  - type: input
+    id: github_username
+    attributes:
+      label: Usuario de GitHub
+      description: Tu nombre de usuario, no tu contraseña ni un token.
+      placeholder: tu-usuario
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área de colaboración
+      multiple: true
+      options:
+        - Programación / backend
+        - Android / Kotlin / Java
+        - Web / frontend
+        - Motores y videojuegos
+        - Arte 2D / 3D / animación
+        - Diseño UI/UX
+        - Audio / música
+        - Narrativa / escritura
+        - QA / pruebas
+        - Documentación / traducción
+        - Seguridad / privacidad
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: skills
+    attributes:
+      label: Experiencia y habilidades
+      description: Resume qué sabes hacer y qué te gustaría aportar.
+      placeholder: Experiencia, herramientas, ejemplos públicos de trabajo...
+    validations:
+      required: true
+  - type: dropdown
+    id: availability
+    attributes:
+      label: Disponibilidad aproximada
+      options:
+        - Ocasional
+        - 1–3 horas por semana
+        - 4–7 horas por semana
+        - 8 o más horas por semana
+        - Prefiero conversar primero
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Confirmaciones
+      options:
+        - label: Entiendo que la solicitud es pública y que el acceso directo requiere aprobación e invitación del propietario del repositorio.
+          required: true
+        - label: Acepto respetar las licencias, normas de seguridad, privacidad y revisión de cambios de NOVA.
+          required: true
