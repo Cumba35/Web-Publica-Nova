@@ -11,7 +11,7 @@
     <p>Buscamos personas con ganas de construir, aprender y compartir: desarrollo de videojuegos y software, diseño de juego, arte 2D/3D, interfaces, animación, música, narrativa, pruebas y documentación.</p>
     <p class="community-note">Cada proyecto indicará su estado, licencia, atribución y condiciones de colaboración. No se promete remuneración; las condiciones se acuerdan con claridad antes de empezar.</p>
     <div class="community-actions">
-      <a class="button" href="../nova-apps/proyectos/">Ver proyectos y participar</a>
+      <a class="button" href="#proyectos-oficiales">Explorar todos los proyectos</a>
       <a class="button button-secondary" href="../nova-apps/proyectos/#create-section">Publica tu propio proyecto</a>
     </div>
   </div>
@@ -23,6 +23,22 @@
     <div class="community-role"><strong>Pruebas</strong><span>QA, compatibilidad y errores</span></div>
     <div class="community-role"><strong>Documentación</strong><span>Guías y apoyo a creadores</span></div>
   </div>
+</section>
+<section class="panel official-projects-section" id="proyectos-oficiales" aria-labelledby="official-projects-title">
+  <p class="eyebrow">Directorio maestro · proyectos oficiales</p>
+  <h2 id="official-projects-title">Todos los proyectos oficiales de NOVA</h2>
+  <p class="muted">Explora aplicaciones, videojuegos, módulos y plataformas en desarrollo. Cada ficha muestra su estado real y permite solicitar una invitación para colaborar directamente en GitHub.</p>
+  <div class="official-project-toolbar">
+    <label class="project-search-label" for="nova-project-search">Buscar proyecto</label>
+    <input id="nova-project-search" type="search" placeholder="Nombre, tecnología o área…" autocomplete="off">
+    <label class="project-search-label" for="nova-project-category">Categoría</label>
+    <select id="nova-project-category"><option value="">Todas las categorías</option></select>
+    <p id="nova-project-count" class="muted" aria-live="polite">Cargando proyectos oficiales…</p>
+  </div>
+  <div id="nova-official-projects" class="official-project-grid" aria-live="polite">
+    <p class="notice">Cargando el catálogo oficial de proyectos NOVA…</p>
+  </div>
+  <p class="official-projects-footnote">El código fuente de algunos proyectos está en repositorios privados. Solicitar colaboración no concede acceso por sí solo: el propietario debe aprobar y enviar una invitación de GitHub, que el colaborador deberá aceptar.</p>
 </section>
 <section class="panel"><p class="eyebrow">Agenda general</p><h2>Eventos del ecosistema</h2><p class="muted">Aquí se publicarán anuncios, lanzamientos, mantenimientos, presentaciones y actividades generales de NOVA. Solo aparecerán eventos confirmados por el equipo; no se mostrarán eventos de ejemplo como si fueran reales.</p><p class="notice" id="nova-events-empty">No hay eventos públicos confirmados en este momento. Vuelve a consultar esta sección para ver próximos anuncios.</p></section>
 <section class="panel" id="centro-administracion"><p class="eyebrow">Zona privada · propietario NOVA</p><h2>Centro de administración</h2><p class="muted">Todas las herramientas de gestión del ecosistema se centralizan desde Nova Nexus. El acceso requiere autenticación y verificación de la cuenta propietaria; las funciones administrativas no se administran desde la ventana de NOVA IA.</p><p><a class="button" href="./admin-center.htm" rel="nofollow">Abrir menú de administración NOVA</a></p></section>
@@ -39,5 +55,5 @@
 <article class="card"><img class="project-icon" src="../assets/icons/nova-engine.svg" alt=""><h2>NOVA Engine</h2><p>Motor de videojuegos propio, diseñado primero para el navegador y con compatibilidad prevista para PC y Android.</p><a class="more" href="../nova-engine/">Abrir sitio →</a></article>
 </div></section>
 <section class="panel"><h2>Transparencia</h2><p class="muted">Esta página es pública. No expone herramientas administrativas, documentos privados, datos de cuentas ni información financiera. El acceso y la edición del perfil NOVA se realizan desde el icono de usuario de la esquina superior derecha, sin abandonar la página actual.</p></section>
-</main><footer><div class="wrap foot"><span>© NOVA · Portal público del ecosistema</span><span><a href="../">Inicio del portal</a> · <a href="https://github.com/Cumba35/Web-Publica-Nova">Código público</a></span></div></footer><script src="../assets/js/site-navigation.js" defer></script><script src="../assets/js/nova-assistant-launcher.js" defer></script>
+</main><footer><div class="wrap foot"><span>© NOVA · Portal público del ecosistema</span><span><a href="../">Inicio del portal</a> · <a href="https://github.com/Cumba35/Web-Publica-Nova">Código público</a></span></div></footer><script src="./proyectos.js" defer></script><script src="../assets/js/site-navigation.js" defer></script><script src="../assets/js/nova-assistant-launcher.js" defer></script>
 </body></html>
