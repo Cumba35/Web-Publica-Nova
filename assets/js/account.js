@@ -4,6 +4,8 @@ const pages = [
   ["Inicio","/Web-Publica-Nova/"],["Nova Apps","/Web-Publica-Nova/nova-apps/"],
   ["Nova E-commerce","/Web-Publica-Nova/nova-ecommerce/"],["Nova Bank","/Web-Publica-Nova/nova-bank/"],
   ["Nova Novels","/Web-Publica-Nova/nova-novels/"],["Nova Nexus","/Web-Publica-Nova/nova-nexus/"],
+  ["Colabora en NOVA","/Web-Publica-Nova/nova-nexus/#colabora"],
+  ["Publica tu proyecto","/Web-Publica-Nova/nova-apps/proyectos/"],
   ["Noticias Nova","/Web-Publica-Nova/noticias-nova/"],["Nova Chat","/Web-Publica-Nova/nova-chat/"],
   ["Multimedia Nova","/Web-Publica-Nova/multimedia-nova/"],["Nova IA","/Web-Publica-Nova/nova-ia/"],
   ["Nova Social","/Web-Publica-Nova/nova-social/"],
