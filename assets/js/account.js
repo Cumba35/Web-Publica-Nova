@@ -7,6 +7,7 @@ const pages = [
   ["Noticias Nova","/Web-Publica-Nova/noticias-nova/"],["Nova Chat","/Web-Publica-Nova/nova-chat/"],
   ["Multimedia Nova","/Web-Publica-Nova/multimedia-nova/"],["Nova IA","/Web-Publica-Nova/nova-ia/"],
   ["Nova Social","/Web-Publica-Nova/nova-social/"],
+  ["NOVA Engine","/Web-Publica-Nova/nova-engine/"],
   ["Fútbol Nova","/Web-Publica-Nova/futbol-nova/"]
 ];
 const style=document.createElement("style");
