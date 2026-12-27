@@ -149,6 +149,12 @@ async function invoke(body) {
   if (data?.error) throw new Error(data.error);
   return data;
 }
+async function invokeMedia(body) {
+  const { data, error } = await supabase.functions.invoke("nova-product-media", { body });
+  if (error) throw new Error(data?.error || error.message || "No se pudo verificar la imagen.");
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
 function publicationImageUrl(value) {
   try { const url = new URL(String(value || ''), window.location.href); return (url.protocol === 'https:' || url.origin === window.location.origin) ? url.href : ''; } catch { return ''; }
 }
@@ -424,6 +430,11 @@ async function handleCreate(event) {
     const files = Array.from(form.elements.files.files || []);
     const sampleImage = form.elements.sample_image?.files?.[0] || null;
     const repositoryImagePath = String(fd.get("repository_image_path") || "").trim();
+    const visibility = String(fd.get("visibility") || "private");
+    const license = String(fd.get("license") || "").trim();
+    if (visibility === "public" && (!license || license.toUpperCase() === "UNLICENSED")) {
+      throw new Error("Para publicar un proyecto como público, indica una licencia o permiso explícito (por ejemplo MIT, Apache-2.0 o GPL-3.0).");
+    }
     const result = await invoke({
       action:"create_project",
       title:fd.get("title"),
@@ -438,12 +449,13 @@ async function handleCreate(event) {
       function_category:fd.get("function_category")
     });
     let uploaded = 0;
+    const projectPrefix = projectStoragePrefix(result.project);
     for (const file of files) {
       const rawPath = file.webkitRelativePath || file.name;
       if (sensitiveFilePath(rawPath)) throw new Error("No se permite cargar archivos de secretos o claves: " + file.name);
       const safePath = safeUploadPath(rawPath);
       const { error } = await supabase.storage.from("nova-user-projects")
-        .upload(result.upload_prefix + "/" + safePath, file, { upsert:false });
+        .upload(projectPrefix + "/" + safePath, file, { upsert:false });
       if (error) throw new Error("Proyecto creado, pero falló la carga de " + file.name + ": " + error.message);
       uploaded++;
     }
@@ -453,10 +465,10 @@ async function handleCreate(event) {
       const imagePath = currentUser.id + "/" + result.project.id + "/" + crypto.randomUUID() + "-" + safeUploadPath(sampleImage.name);
       const { error: imageUploadError } = await supabase.storage.from("nova-product-media-staging").upload(imagePath, sampleImage, { upsert:false, contentType:sampleImage.type });
       if (imageUploadError) throw new Error("El proyecto se creó, pero no se pudo cargar la imagen: " + imageUploadError.message);
-      const review = await invoke({action:"review_uploaded",creation_id:result.project.id,staging_path:imagePath});
+      const review = await invokeMedia({action:"review_uploaded",creation_id:result.project.id,staging_path:imagePath});
       imageMessage = review.status === "approved" ? " Imagen verificada y publicada." : " Imagen recibida; estado: " + review.status + ".";
     } else if (repositoryImagePath) {
-      const review = await invoke({action:"submit_repository",creation_id:result.project.id,repository_path:repositoryImagePath});
+      const review = await invokeMedia({action:"submit_repository",creation_id:result.project.id,repository_path:repositoryImagePath});
       imageMessage = review.status === "approved" ? " Imagen del repositorio verificada y publicada." : " Imagen del repositorio recibida; estado: " + review.status + ".";
     }
     form.reset();
