@@ -101,3 +101,23 @@ body[data-site="engine"]{--accent:#4f8cff;--cyan:#48e0d0}
 @media(max-width:760px){.community-banner{grid-template-columns:1fr}.community-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.community-role-grid{grid-template-columns:1fr}.community-actions .button{width:100%;text-align:center;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.card,.button,.more,.donate-link{transition:none}.card:hover,.button:hover,.more:hover,.donate-link:hover{transform:none}}
+
+/* NOVA official projects directory and GitHub collaboration requests. */
+.official-projects-section{margin-top:30px}
+.official-project-toolbar{display:grid;grid-template-columns:auto minmax(180px,1fr) auto minmax(160px,.7fr);gap:10px 14px;align-items:center;margin:18px 0}
+.project-search-label{font-size:.9rem;font-weight:750;color:var(--text,#edf4ff)}
+.official-project-toolbar input,.official-project-toolbar select{width:100%;min-width:0;padding:11px 13px;border:1px solid var(--line,#263b56);border-radius:12px;background:#0b1727;color:var(--text,#edf4ff);font:inherit}
+#nova-project-count{grid-column:1/-1;margin:0;font-size:.88rem}
+.official-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:15px}
+.official-project-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:1px solid var(--line,#263b56);border-radius:18px;background:linear-gradient(155deg,rgba(19,34,55,.96),rgba(10,21,36,.98))}
+.official-project-card h3{margin:0;font-size:1.08rem;line-height:1.25;color:var(--text,#edf4ff)}
+.official-project-card p{margin:0;color:var(--muted,#a8b8ce);font-size:.9rem;line-height:1.5}
+.project-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.project-category{display:inline-flex;padding:5px 9px;border:1px solid rgba(101,168,255,.28);border-radius:999px;color:#b9d9ff;font-size:.75rem;font-weight:800}
+.project-status{padding-top:9px;border-top:1px solid rgba(143,221,232,.13);font-size:.82rem!important}
+.project-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:5px}
+.project-card-actions .button{font-size:.83rem;padding:9px 12px}
+.project-source-link{font-size:.82rem;font-weight:750;color:var(--cyan,#45d5df)}
+.official-projects-footnote{margin-top:18px;padding:12px 14px;border-left:3px solid var(--cyan,#45d5df);background:rgba(7,17,31,.42);font-size:.86rem;color:var(--muted,#a8b8ce)}
+@media(max-width:760px){.official-project-toolbar{grid-template-columns:1fr 1fr}.project-search-label{align-self:end}}
+@media(max-width:480px){.official-project-toolbar{grid-template-columns:1fr}.project-card-actions{flex-direction:column;align-items:stretch}.project-card-actions .button{text-align:center;justify-content:center}}
