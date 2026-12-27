@@ -5,7 +5,7 @@ Portal público de distribución del ecosistema NOVA.
 - **Repositorio:** https://github.com/Cumba35/Web-Publica-Nova
 - **Rama:** `main`
 - **URL pública:** https://cumba35.github.io/Web-Publica-Nova/
-- **Sitios:** portada + diez micrositios.
+- **Sitios:** portada + once micrositios.
 - **Repositorios fuente:** permanecen privados.
 
 ## Sitios publicados
@@ -20,6 +20,7 @@ Portal público de distribución del ecosistema NOVA.
 8. [Multimedia Nova](https://cumba35.github.io/Web-Publica-Nova/multimedia-nova/)
 9. [NOVA IA](https://cumba35.github.io/Web-Publica-Nova/nova-ia/)
 10. [Fútbol Nova](https://cumba35.github.io/Web-Publica-Nova/futbol-nova/)
+11. [NOVA Engine](https://cumba35.github.io/Web-Publica-Nova/nova-engine/)
 
 Nova Workspace queda excluido del portal público.
 
@@ -33,7 +34,7 @@ Nova Workspace queda excluido del portal público.
 
 ## Donaciones
 
-Todas las páginas públicas incluyen un acceso común a la sección de donaciones. La sección informa que las aportaciones serán voluntarias, sin beneficios para el donante, y que se podrá elegir anonimato ante NOVA o reconocimiento público opcional mediante nombre/seudónimo. **No hay checkout activo ni se solicitan datos de pago** hasta confirmar un proveedor legalmente compatible con la residencia del propietario en Cuba. El validador exige que las diez páginas mantengan el enlace global.
+Todas las páginas públicas incluyen un acceso común a la sección de donaciones. La sección informa que las aportaciones serán voluntarias, sin beneficios para el donante, y que se podrá elegir anonimato ante NOVA o reconocimiento público opcional mediante nombre/seudónimo. **No hay checkout activo ni se solicitan datos de pago** hasta confirmar un proveedor legalmente compatible con la residencia del propietario en Cuba. El validador exige que las once páginas mantengan el enlace global.
 
 ## Validación y despliegue
 
@@ -43,7 +44,7 @@ El workflow `.github/workflows/pages.yml`:
 3. Publica el artefacto en GitHub Pages.
 4. Comprueba por HTTPS la portada y las nueve rutas, exigiendo una respuesta correcta y un documento con `<title>`.
 
-**Última versión comprobada:** commit `7bfbdf929bd388fbf3dc1502bfa1b85d1c7bb676`. El workflow [Deploy Web Publica Nova — run 43323743895](https://github.com/Cumba35/Web-Publica-Nova/actions/runs/43323743895) terminó con build, deploy y verificación HTTPS de las diez rutas correctos.
+**Última versión comprobada:** commit `7bfbdf929bd388fbf3dc1502bfa1b85d1c7bb676`. El workflow [Deploy Web Publica Nova — run 43323743895](https://github.com/Cumba35/Web-Publica-Nova/actions/runs/43323743895) terminó con build, deploy y verificación HTTPS de las once rutas correctos.
 
 ## Estado funcional y límites
 
@@ -200,3 +201,13 @@ La autenticación y su persistencia quedan confirmadas según la prueba reportad
 - El frontend usa únicamente la clave publishable. No se expone el backend FastAPI ni el panel administrativo de bots como chat público.
 - La ventana embebida no vuelve a montar el lanzador, y el ID de conversación se conserva temporalmente en `sessionStorage` separado por usuario.
 - Los cambios requieren CI/despliegue y una prueba real desde Android con sesión autenticada antes de declarar el chat E2E operativo.
+
+
+## NOVA Engine — navegador como plataforma principal
+
+- **Página pública:** https://cumba35.github.io/Web-Publica-Nova/nova-engine/
+- NOVA Engine adopta una arquitectura *browser-first*: el navegador será el entorno principal de ejecución, desarrollo y uso del editor.
+- La dirección técnica contempla un núcleo compartido compilado a WebAssembly, una capa web de interfaz e integración con APIs del navegador, y un adaptador gráfico con WebGPU y alternativa WebGL2 cuando corresponda.
+- PC y Android serán destinos compatibles construidos alrededor del mismo núcleo y formato de proyecto; no serán la base de la que dependa la versión web.
+- Esta decisión define la arquitectura objetivo, no certifica que el editor, el runtime o la exportación estén terminados. La ficha pública comunica expresamente el estado real y no presenta una demo inexistente.
+- El código fuente y la documentación interna permanecen en los repositorios privados de NOVA Engine.
