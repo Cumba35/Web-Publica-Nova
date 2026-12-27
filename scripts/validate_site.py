@@ -366,3 +366,26 @@ if errors:
     sys.exit(1)
 print(f"NOVA public site validation passed: {len(pages)} HTML page(s), all local links/assets and basic accessibility checks OK.")
 
+
+
+# NOVA Engine: public browser-first project page and ecosystem navigation.
+engine_page = ROOT / "nova-engine" / "index.html"
+engine_icon = ROOT / "assets" / "icons" / "nova-engine.svg"
+for required_file in (engine_page, engine_icon):
+    if not required_file.is_file():
+        errors.append(f"Missing NOVA Engine public asset: {required_file.relative_to(ROOT)}")
+if engine_page.is_file():
+    engine_html = engine_page.read_text(encoding="utf-8")
+    for token, label in (
+        ("WebAssembly", "WebAssembly browser runtime direction"),
+        ("WebGPU", "WebGPU rendering target"),
+        ("WebGL2", "WebGL2 fallback"),
+        ("Android", "Android compatibility target"),
+        ("PC", "PC compatibility target"),
+        ("../assets/js/site-navigation.js", "shared NOVA navigation/account loader"),
+        ("../assets/js/nova-assistant-launcher.js", "global NOVA IA launcher"),
+    ):
+        if token not in engine_html:
+            errors.append(f"nova-engine/index.html: missing {label}.")
+if account_controller.is_file() and '["NOVA Engine","/Web-Publica-Nova/nova-engine/"]' not in account_controller.read_text(encoding="utf-8"):
+    errors.append("assets/js/account.js: NOVA Engine is missing from the global page menu.")
