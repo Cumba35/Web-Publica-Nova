@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "source": "Nova-Workspace/catalogo/recursos.json + registro maestro de repositorios NOVA",
+  "updated_at": "2026-12-27",
+  "count": 34,
+  "collaboration": {
+    "provider": "GitHub",
+    "request_url": "https://github.com/Cumba35/Web-Publica-Nova/issues/new?template=colaborar.yml",
+    "access_policy": "El envío de una solicitud no concede permisos. El propietario revisa y envía una invitación de colaborador en GitHub; el usuario debe aceptarla."
+  },
+  "projects": [
+    {
+      "id": "calculador-nova",
+      "name": "Calculador Nova",
+      "category": "Aplicación",
+      "status": "Planificación técnica",
+      "description": "Calculadora Android básica y científica con interfaz inspirada en la captura de referencia del propietario, historial local y funcionamiento offline.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/calculador-nova",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "contador-cup",
+      "name": "Contador CUP",
+      "category": "Aplicación",
+      "status": "En desarrollo",
+      "description": "Aplicación web/PWA para contar efectivo, gestionar cajas, movimientos e informes.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/contador-cup",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-bank",
+      "name": "Nova Bank",
+      "category": "Aplicación",
+      "status": "En desarrollo",
+      "description": "Aplicación/servicio bancario basado en Java y Spring Boot.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-bank",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-creator",
+      "name": "NOVA Creator",
+      "category": "Aplicación",
+      "status": "Prototipo en evaluación",
+      "description": "Constructor visual de aplicaciones para el ecosistema NOVA.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-creator",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-game-studio",
+      "name": "Nova Game Studio (nombre provisional)",
+      "category": "Aplicación",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "Herramienta propia para organizar proyectos de videojuegos, motores, plantillas, recursos, licencias, versiones, pruebas y exportaciones.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-game-studio",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-ia",
+      "name": "NOVA IA",
+      "category": "Aplicación",
+      "status": "APK debug compilado; validación en dispositivo pendiente",
+      "description": "Asistente de inteligencia artificial NOVA con aplicación Android, motor local y backend opcional.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-ia",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-novels",
+      "name": "Nova Novels",
+      "category": "Aplicación",
+      "status": "Sitio publicado; cuenta y atribución integradas",
+      "description": "Biblioteca digital de novelas, fichas, géneros y estados editoriales.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-novels",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-wifi-manager",
+      "name": "Nova WiFi Manager",
+      "category": "Aplicación",
+      "status": "En definición",
+      "description": "Aplicación Android para administrar conexiones y redes Wi-Fi compatibles.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-wifi-manager",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "radio-nova",
+      "name": "Radio Nova",
+      "category": "Aplicación",
+      "status": "Planificación técnica",
+      "description": "Aplicación Android para sintonizar emisoras cubanas por recepción FM/AM terrestre sin Internet cuando el dispositivo tenga receptor compatible.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/radio-nova",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "reloj-nova",
+      "name": "Reloj Nova",
+      "category": "Aplicación",
+      "status": "En desarrollo",
+      "description": "Aplicación Android de reloj, alarmas, temporizador y cronómetro basada en Clock 2.32.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/reloj-nova",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-testlab",
+      "name": "Nova TestLab",
+      "category": "Calidad y pruebas",
+      "status": "Activo; suites y criterios de aceptación en evolución.",
+      "description": "Repositorio de pruebas, validación y seguimiento de incidencias del ecosistema.",
+      "source_url": "https://github.com/Cumba35/Nova-TestLab",
+      "source_label": "Repositorio Nova TestLab"
+    },
+    {
+      "id": "noticias-nova",
+      "name": "Noticias Nova",
+      "category": "Comunicación",
+      "status": "Micrositio informativo publicado; flujo editorial verificado pendiente.",
+      "description": "Proyecto editorial para noticias contrastadas, atribución de fuentes y correcciones transparentes.",
+      "source_url": "https://github.com/Cumba35/Noticias-Nova",
+      "source_label": "Repositorio Noticias Nova"
+    },
+    {
+      "id": "nova-chat",
+      "name": "Nova Chat",
+      "category": "Comunicación",
+      "status": "En desarrollo; implementación y pruebas de mensajería pendientes.",
+      "description": "Sistema de mensajería directa y grupal entre usuarios del ecosistema NOVA.",
+      "source_url": "https://github.com/Cumba35/Nova-Chat",
+      "source_label": "Repositorio Nova Chat"
+    },
+    {
+      "id": "nova-engine",
+      "name": "NOVA Engine",
+      "category": "Desarrollo de videojuegos",
+      "status": "Carcasa web y compilación HTML/WebAssembly integradas; editor y runtime completos pendientes.",
+      "description": "Motor de videojuegos propio, con navegador como plataforma principal y compatibilidad prevista para PC y Android.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/Proyectos/Juegos/NOVA-Engine",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-core",
+      "name": "Nova Core",
+      "category": "Infraestructura",
+      "status": "Estructura documental en preparación; todavía no es una dependencia de producción.",
+      "description": "Biblioteca compartida y contratos técnicos para reducir duplicación entre proyectos NOVA.",
+      "source_url": "https://github.com/Cumba35/Nova-Core",
+      "source_label": "Repositorio Nova Core"
+    },
+    {
+      "id": "nova-workspace",
+      "name": "Nova Workspace",
+      "category": "Infraestructura",
+      "status": "Repositorio maestro activo.",
+      "description": "Espacio maestro para código fuente, documentación, proyectos, catálogo y recursos oficiales NOVA.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace",
+      "source_label": "Repositorio maestro"
+    },
+    {
+      "id": "futbol-nova-graphics-enhancements",
+      "name": "Mejoras gráficas",
+      "category": "Módulo",
+      "status": "En desarrollo",
+      "description": "Agregado opcional para Fútbol Nova que mejora iluminación, exposición, luz ambiental y sombras mediante perfiles configurables.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/futbol-nova/modules/graphics_enhancements",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "multimedia-nova",
+      "name": "Multimedia Nova",
+      "category": "Módulo",
+      "status": "Backend desplegado; OAuth externo pendiente",
+      "description": "Servicio privado de almacenamiento multimedia e integración con Google Drive y Dropbox.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/multimedia-nova",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "reconocimiento-usuario",
+      "name": "NOVA Reconocimiento de Usuario",
+      "category": "Módulo",
+      "status": "Planificado",
+      "description": "Módulo de reconocimiento con biometría del sistema y voz, sujeto a compatibilidad y controles de privacidad.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/reconocimiento-usuario",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-referidos",
+      "name": "NOVA Referidos y Recompensas",
+      "category": "Módulo",
+      "status": "Integración inicial de acceso; desarrollo pendiente",
+      "description": "Sistema integrado al acceso de cuenta NOVA para invitar usuarios, aprovechar programas oficiales como Dropbox y mostrar comisiones de afiliación verificables.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/nova-referidos",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-social-bridge",
+      "name": "NOVA Social Bridge",
+      "category": "Módulo",
+      "status": "Adaptadores iniciales y pruebas; conexiones y permisos de plataformas pendientes.",
+      "description": "Módulo multicanal para integraciones sociales autorizadas y automatización bajo controles NOVA.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/nova-social-bridge",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "interaccion-voz-imagen",
+      "name": "NOVA Voz e Imágenes",
+      "category": "Módulo",
+      "status": "Planificado",
+      "description": "Módulo complementario para interacción por voz y procesamiento de imágenes en NOVA IA.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/interaccion-voz-imagen",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-whatsapp-manager",
+      "name": "NOVA WhatsApp Manager",
+      "category": "Módulo",
+      "status": "Código versionado; build y pruebas en teléfono pendientes.",
+      "description": "Capacidad Android integrada en NOVA IA para gestionar localmente notificaciones de grupos autorizados.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/modulos/nova-whatsapp-manager",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-apps",
+      "name": "Nova Apps",
+      "category": "Plataforma",
+      "status": "Portal comunitario desplegado; prueba E2E de publicación pendiente.",
+      "description": "Catálogo oficial de aplicaciones, módulos y recursos, junto con el portal de creaciones comunitarias.",
+      "source_url": "https://github.com/Cumba35/Nova-APPS",
+      "source_label": "Repositorio Nova Apps"
+    },
+    {
+      "id": "nova-ecommerce",
+      "name": "Nova E-commerce",
+      "category": "Plataforma",
+      "status": "PWA y backend Supabase operativos; pagos pendientes",
+      "description": "Plataforma de comercio electrónico del ecosistema NOVA con cliente web PWA y backend de microservicios.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/aplicaciones/nova-ecommerce",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-nexus",
+      "name": "Nova Nexus",
+      "category": "Plataforma",
+      "status": "Portal público activo; administración privada restringida.",
+      "description": "Centro de coordinación, documentación y administración del ecosistema NOVA.",
+      "source_url": "https://github.com/Cumba35/Nova-Nexus",
+      "source_label": "Repositorio Nova Nexus"
+    },
+    {
+      "id": "nova-guard",
+      "name": "Nova Guard",
+      "category": "Seguridad",
+      "status": "En desarrollo; autorización runtime pendiente.",
+      "description": "Fuente canónica de políticas, identidad, privacidad, permisos y contratos de seguridad NOVA.",
+      "source_url": "https://github.com/Cumba35/Nova-Guard",
+      "source_label": "Repositorio Nova Guard"
+    },
+    {
+      "id": "futbol-nova",
+      "name": "Fútbol Nova",
+      "category": "Videojuego",
+      "status": "En desarrollo — ficha en catálogo de desarrollo; APK y agregados descargables pendientes",
+      "description": "Videojuego de fútbol 3D de control directo inspirado en la jugabilidad de PES/FIFA, con modos Partido, Manager, Leyenda, ligas, copas, entrenamiento y personalización.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/futbol-nova",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-management-sim",
+      "name": "Nova Manager / Nova City (nombre provisional)",
+      "category": "Videojuego",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "Simulador de ciudad, empresa o red de servicios con población, economía, producción, transporte y presupuesto.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/gestion-nova/",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-mind",
+      "name": "NOVA Mind",
+      "category": "Videojuego",
+      "status": "Implementación Android inicial; compilación y validación pendientes",
+      "description": "Juego Android de habilidad mental y estimación orientativa del rendimiento cognitivo mediante ocho dimensiones, diez niveles y cien pruebas.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/nova-mind",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-rpg",
+      "name": "Nova RPG (nombre provisional)",
+      "category": "Videojuego",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "RPG original con mundo explorable, misiones, combate, inventario, habilidades, progresión y NPC ampliables con IA.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/rpg-nova/",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-simulation-lab",
+      "name": "Nova Sim Lab (nombre provisional)",
+      "category": "Videojuego",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "Laboratorio de prototipos de física, navegación, generación procedural, importación 3D y herramientas compartidas.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/simulacion-nova/",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-strategy",
+      "name": "Nova Strategy (nombre provisional)",
+      "category": "Videojuego",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "Estrategia original con gestión de recursos, investigación, unidades, diplomacia, campañas y combate.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/estrategia-nova/",
+      "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "nova-survival",
+      "name": "Nova Survival (nombre provisional)",
+      "category": "Videojuego",
+      "status": "Idea registrada; desarrollo pendiente",
+      "description": "Exploración, supervivencia, necesidades, clima, recolección, fabricación, refugios, fauna y mundos procedurales.",
+      "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/supervivencia-nova/",
+      "source_label": "Código fuente en Nova Workspace"
+    }
+  ]
+}
