@@ -70,3 +70,5 @@ header .bar{justify-content:space-between}
 @media(max-width:850px){header .bar{flex-direction:row;align-items:center;flex-wrap:nowrap}.nova-account{margin-left:auto}.bar > .nav{display:none!important}}
 
 .multimedia-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.multimedia-header .nova-account{margin-left:auto}
+
+body[data-site="engine"]{--accent:#4f8cff;--cyan:#48e0d0}
