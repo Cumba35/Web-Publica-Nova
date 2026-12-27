@@ -211,3 +211,14 @@ La autenticación y su persistencia quedan confirmadas según la prueba reportad
 - PC y Android serán destinos compatibles construidos alrededor del mismo núcleo y formato de proyecto; no serán la base de la que dependa la versión web.
 - Esta decisión define la arquitectura objetivo, no certifica que el editor, el runtime o la exportación estén terminados. La ficha pública comunica expresamente el estado real y no presenta una demo inexistente.
 - El código fuente y la documentación interna permanecen en los repositorios privados de NOVA Engine.
+
+
+## Comunidad NOVA y publicación de proyectos — 2026-12-27
+
+- Nova Nexus publica la convocatoria para colaboradores de los proyectos NOVA en desarrollo: https://cumba35.github.io/Web-Publica-Nova/nova-nexus/#colabora.
+- Nova Apps incorpora el portal público de proyectos comunitarios: https://cumba35.github.io/Web-Publica-Nova/nova-apps/proyectos/.
+- Los usuarios registrados pueden crear proyectos, cargar archivos al bucket privado, elegir visibilidad, editar su ficha y enviar el proyecto a revisión. La publicación pública conserva atribución e ID NOVA.
+- Los proyectos comunitarios permanecen separados del catálogo oficial. La promoción a recursos finales exige revisión administrativa y verificación.
+- El frontend comunitario usa el cliente Supabase compartido del portal, la sesión Google existente y la Edge Function autenticada `nova-projects`; no se exponen claves de servicio.
+- El menú de cuenta global enlaza a la convocatoria y al portal de creación desde todas las páginas públicas.
+- La actualización visual compartida toma como referencia las fichas de creadores y controles de publicación de itch.io/Modrinth y las pautas de contribución de GitHub. Las licencias, autoría, privacidad y estados se muestran antes de publicar.
