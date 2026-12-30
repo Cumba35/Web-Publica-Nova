@@ -72,3 +72,17 @@ body[data-site="reinos-de-ceniza"]{background:#0b141c;color:var(--rc-paper)}
 @media(max-width:820px){.reinos-hero{grid-template-columns:1fr;margin:18px auto 52px}.hero-art{min-height:300px}.overview-grid{grid-template-columns:1fr}.status-panel{grid-template-columns:1fr}}
 @media(max-width:560px){.reinos-hero{padding:24px;border-radius:18px}.reinos-hero h1{font-size:3.6rem}.hero-art{min-height:245px}.game-facts{gap:18px}.daily-code-grid{grid-template-columns:1fr}.daily-toolbar{align-items:flex-start;flex-direction:column}.daily-code-value{align-items:flex-start;flex-direction:column}.copy-code{width:100%}.status-list div{align-items:flex-start;flex-direction:column;gap:5px}.status-list dd{text-align:left}}
 @media(prefers-reduced-motion:reduce){.game-button{transition:none}}
+
+.progression-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.progression-summary article{display:grid;gap:7px;padding:20px;border:1px solid var(--rc-line);border-radius:14px;background:linear-gradient(145deg,#263943,#17252e)}
+.progression-summary span{color:#aebbc0;font-size:.82rem}
+.progression-summary strong{color:var(--rc-gold-light);font-family:Georgia,serif;font-size:1.65rem}
+.progression-formula{color:var(--rc-muted);line-height:1.8;margin:18px 0}
+.progression-formula code{color:#f0d6a4}
+.level-table-wrap{max-height:520px;overflow:auto;border:1px solid var(--rc-line);border-radius:14px;background:#111d25}
+.level-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.level-table th,.level-table td{padding:11px 15px;text-align:left;border-bottom:1px solid rgba(213,173,112,.13)}
+.level-table th{position:sticky;top:0;background:#263943;color:var(--rc-gold-light);z-index:1}
+.level-table td{color:#d5dfe0}
+.level-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+@media(max-width:560px){.progression-summary{grid-template-columns:1fr}.level-table{font-size:.78rem}.level-table th,.level-table td{padding:9px 10px}}
