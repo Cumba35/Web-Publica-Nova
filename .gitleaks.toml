@@ -1,0 +1,11 @@
+title = "Nova public site secret scanning"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Only allow the known Supabase publishable browser key in the Reinos game page; all other secret rules remain enabled."
+condition = "AND"
+paths = ['''assets/js/reinos-de-ceniza\.js$''']
+regexTarget = "match"
+regexes = ['''sb_publishable_1ZmYJ5J-A8hGDIcUIOiY3g_dYOKdnIp''']
