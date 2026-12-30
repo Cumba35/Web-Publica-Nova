@@ -1,5 +1,12 @@
 {
   "game": "reinos-de-ceniza",
-  "updated_at": null,
-  "updates": []
+  "updated_at": "2026-12-30",
+  "updates": [
+    {
+      "version": "En desarrollo",
+      "date": "2026-12-30",
+      "title": "Códigos diarios y progresión de personaje",
+      "summary": "Se está integrando la generación diaria de códigos de experiencia y Xendrias con validación del servidor, junto con la subida automática hasta el nivel 100 y la tabla pública de experiencia. Estas funciones están en revisión y todavía no constituyen una versión publicada del juego."
+    }
+  ]
 }
