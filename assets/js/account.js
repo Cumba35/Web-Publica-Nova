@@ -10,6 +10,7 @@ const pages = [
   ["Multimedia Nova","/Web-Publica-Nova/multimedia-nova/"],["Nova IA","/Web-Publica-Nova/nova-ia/"],
   ["Nova Social","/Web-Publica-Nova/nova-social/"],
   ["NOVA Engine","/Web-Publica-Nova/nova-engine/"],
+  ["Reinos de Ceniza","/Web-Publica-Nova/reinos-de-ceniza/"],
   ["Fútbol Nova","/Web-Publica-Nova/futbol-nova/"]
 ];
 const style=document.createElement("style");
