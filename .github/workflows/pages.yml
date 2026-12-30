@@ -3,6 +3,8 @@ name: Deploy Web Publica Nova
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -53,7 +55,7 @@ jobs:
   # Only the canonical public repository publishes the Pages artifact.
   # The mirrored repository runs validation but never deploys a second site.
   deploy:
-    if: github.repository == 'Cumba35/Web-Publica-Nova'
+    if: github.repository == 'Cumba35/Web-Publica-Nova' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
