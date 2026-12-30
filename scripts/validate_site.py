@@ -4,6 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import json
 import re
 import sys
 from xml.etree import ElementTree as ET
@@ -358,6 +359,21 @@ for page in pages:
     parser.feed(page.read_text(encoding="utf-8"))
     if not any(src.lstrip("./").endswith("assets/js/nova-assistant-launcher.js") for src in parser.scripts):
         errors.append(f"{page.relative_to(ROOT)}: missing global NOVA IA chat launcher.")
+
+# Ensure Nova Nexus' searchable project catalogue includes the game page.
+nexus_catalog = ROOT / "nova-nexus" / "proyectos-oficiales.json"
+if not nexus_catalog.is_file():
+    errors.append("Missing Nova Nexus official project catalogue.")
+else:
+    try:
+        catalog_data = json.loads(nexus_catalog.read_text(encoding="utf-8"))
+        catalog_projects = catalog_data.get("projects", [])
+        if not any(project.get("id") == "reinos-de-ceniza" for project in catalog_projects):
+            errors.append("Nova Nexus project catalogue is missing Reinos de Ceniza.")
+        if catalog_data.get("count") != len(catalog_projects):
+            errors.append("Nova Nexus project catalogue count does not match its project list.")
+    except (json.JSONDecodeError, OSError) as error:
+        errors.append(f"Nova Nexus project catalogue is invalid: {error}")
 
 # Reinos de Ceniza: public game page, daily server codes and release feed.
 reinos_page = ROOT / "reinos-de-ceniza" / "index.html"
