@@ -5,7 +5,7 @@ Portal público de distribución del ecosistema NOVA.
 - **Repositorio:** https://github.com/Cumba35/Web-Publica-Nova
 - **Rama:** `main`
 - **URL pública:** https://cumba35.github.io/Web-Publica-Nova/
-- **Sitios:** portada + once micrositios.
+- **Sitios:** portada + doce micrositios.
 - **Repositorios fuente:** permanecen privados.
 
 ## Sitios publicados
@@ -21,12 +21,14 @@ Portal público de distribución del ecosistema NOVA.
 9. [NOVA IA](https://cumba35.github.io/Web-Publica-Nova/nova-ia/)
 10. [Fútbol Nova](https://cumba35.github.io/Web-Publica-Nova/futbol-nova/)
 11. [NOVA Engine](https://cumba35.github.io/Web-Publica-Nova/nova-engine/)
+12. [Reinos de Ceniza: Bajo la Corona](https://cumba35.github.io/Web-Publica-Nova/reinos-de-ceniza/)
 
 Nova Workspace queda excluido del portal público.
 
 ## Estructura y diseño
 
-- `index.html`: portada con nueve tarjetas y monogramas SVG propios.
+- `index.html`: portada con el catálogo público de proyectos y monogramas SVG propios.
+- `reinos-de-ceniza/`: micrositio oficial del videojuego, códigos diarios conectados al servidor y registro de actualizaciones.
 - `assets/css/site.css`: estilos compartidos, responsive, acentos cromáticos por proyecto, foco de teclado y soporte para movimiento reducido.
 - `assets/icons/`: favicon SVG independiente para cada proyecto.
 - `assets/nova-mark.svg`: favicon general del portal.
@@ -34,12 +36,12 @@ Nova Workspace queda excluido del portal público.
 
 ## Donaciones
 
-Todas las páginas públicas incluyen un acceso común a la sección de donaciones. La sección informa que las aportaciones serán voluntarias, sin beneficios para el donante, y que se podrá elegir anonimato ante NOVA o reconocimiento público opcional mediante nombre/seudónimo. **No hay checkout activo ni se solicitan datos de pago** hasta confirmar un proveedor legalmente compatible con la residencia del propietario en Cuba. El validador exige que las once páginas mantengan el enlace global.
+Todas las páginas públicas incluyen un acceso común a la sección de donaciones. La sección informa que las aportaciones serán voluntarias, sin beneficios para el donante, y que se podrá elegir anonimato ante NOVA o reconocimiento público opcional mediante nombre/seudónimo. **No hay checkout activo ni se solicitan datos de pago** hasta confirmar un proveedor legalmente compatible con la residencia del propietario en Cuba. El validador exige que todas las páginas públicas mantengan el enlace global.
 
 ## Validación y despliegue
 
 El workflow `.github/workflows/pages.yml`:
-1. Ejecuta `python3 scripts/validate_site.py` para revisar las diez páginas, enlaces y recursos locales, anclas, metadatos básicos y controles de accesibilidad.
+1. Ejecuta `python3 scripts/validate_site.py` para revisar todas las páginas, enlaces y recursos locales, anclas, metadatos básicos y controles de accesibilidad.
 2. Busca patrones de secretos en los archivos públicos.
 3. Publica el artefacto en GitHub Pages.
 4. Comprueba por HTTPS la portada y las nueve rutas, exigiendo una respuesta correcta y un documento con `<title>`.
@@ -222,3 +224,12 @@ La autenticación y su persistencia quedan confirmadas según la prueba reportad
 - El frontend comunitario usa el cliente Supabase compartido del portal, la sesión Google existente y la Edge Function autenticada `nova-projects`; no se exponen claves de servicio.
 - El menú de cuenta global enlaza a la convocatoria y al portal de creación desde todas las páginas públicas.
 - La actualización visual compartida toma como referencia las fichas de creadores y controles de publicación de itch.io/Modrinth y las pautas de contribución de GitHub. Las licencias, autoría, privacidad y estados se muestran antes de publicar.
+
+
+## Reinos de Ceniza: página oficial y recompensas diarias — 2026-12-30
+
+- Página pública: https://cumba35.github.io/Web-Publica-Nova/reinos-de-ceniza/.
+- La ficha está enlazada desde el portal principal y desde Nova Nexus.
+- La sección de códigos consulta la Edge Function `reinos-daily-codes`; muestra los códigos de experiencia y Xendrias publicados por el servidor, su fecha UTC y la validez.
+- El feed `reinos-de-ceniza/updates.json` queda como fuente de notas de versión. No se inventan números de versión ni se muestran cambios como publicados hasta que exista una actualización confirmada.
+- La página distingue los pilares de diseño de las funciones terminadas y muestra el estado real del proyecto: preproducción, Android como plataforma objetivo y prototipo 2D heredado no equivalente al juego final.
