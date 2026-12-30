@@ -371,6 +371,7 @@ if reinos_page.is_file():
     reinos_html = reinos_page.read_text(encoding="utf-8")
     for token, label in (
         ("id=\"codigos-diarios\"", "daily code section"),
+        ("id=\"daily-code-expiry\"", "daily code expiry"),
         ("id=\"actualizaciones\"", "game update feed"),
         ("../assets/js/reinos-de-ceniza.js", "daily code and update loader"),
         ("../assets/css/reinos-de-ceniza.css", "game page stylesheet"),
