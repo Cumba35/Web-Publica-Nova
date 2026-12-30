@@ -375,11 +375,29 @@ else:
     except (json.JSONDecodeError, OSError) as error:
         errors.append(f"Nova Nexus project catalogue is invalid: {error}")
 
+
+# Nova Apps official storefront manifest and client assets.
+storefront_page = ROOT / "nova-apps" / "index.html"
+storefront_catalog = ROOT / "nova-apps" / "catalogo.json"
+storefront_script = ROOT / "nova-apps" / "catalogo.js"
+storefront_styles = ROOT / "nova-apps" / "catalogo.css"
+storefront_updates = ROOT / "nova-apps" / "actualizaciones.json"
+for required_file in (storefront_page, storefront_catalog, storefront_script, storefront_styles, storefront_updates):
+    if not required_file.is_file(): errors.append(f"Missing Nova Apps storefront asset: {required_file.relative_to(ROOT)}")
+if storefront_catalog.is_file():
+    try:
+        data=json.loads(storefront_catalog.read_text(encoding="utf-8")); entries=data.get("items",[]); ids=[x.get("id") for x in entries]
+        if len(ids)!=len(set(ids)): errors.append("nova-apps/catalogo.json: duplicate IDs.")
+        if data.get("count")!=len(entries): errors.append("nova-apps/catalogo.json: incorrect count.")
+        if not any(x.get("id")=="reinos-de-ceniza" and x.get("href")=="./juegos/reinos-de-ceniza/" for x in entries): errors.append("Nova Apps catalog does not nest Reinos de Ceniza.")
+        if any(x.get("downloadUrl") for x in entries): errors.append("Catalog has unverified download URLs.")
+    except (json.JSONDecodeError,OSError) as error: errors.append(f"Nova Apps catalog invalid: {error}")
+
 # Reinos de Ceniza: public game page, daily server codes and release feed.
-reinos_page = ROOT / "reinos-de-ceniza" / "index.html"
+reinos_page = ROOT / "nova-apps" / "juegos" / "reinos-de-ceniza" / "index.html"
 reinos_script = ROOT / "assets" / "js" / "reinos-de-ceniza.js"
 reinos_styles = ROOT / "assets" / "css" / "reinos-de-ceniza.css"
-reinos_updates = ROOT / "reinos-de-ceniza" / "updates.json"
+reinos_updates = ROOT / "nova-apps" / "juegos" / "reinos-de-ceniza" / "updates.json"
 for required_file in (reinos_page, reinos_script, reinos_styles, reinos_updates):
     if not required_file.is_file():
         errors.append(f"Missing Reinos de Ceniza public asset: {required_file.relative_to(ROOT)}")
@@ -389,11 +407,11 @@ if reinos_page.is_file():
         ("id=\"codigos-diarios\"", "daily code section"),
         ("id=\"daily-code-expiry\"", "daily code expiry"),
         ("id=\"actualizaciones\"", "game update feed"),
-        ("../assets/js/reinos-de-ceniza.js", "daily code and update loader"),
-        ("../assets/css/reinos-de-ceniza.css", "game page stylesheet"),
+        ("../../../assets/js/reinos-de-ceniza.js", "daily code and update loader"),
+        ("../../../assets/css/reinos-de-ceniza.css", "game page stylesheet"),
     ):
         if token not in reinos_html:
-            errors.append(f"reinos-de-ceniza/index.html: missing {label}.")
+            errors.append(f"nova-apps/juegos/reinos-de-ceniza/index.html: missing {label}.")
 if reinos_script.is_file():
     reinos_js = reinos_script.read_text(encoding="utf-8")
     for token, label in (
