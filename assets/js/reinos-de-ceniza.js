@@ -148,5 +148,37 @@ async function loadUpdates() {
   }
 }
 
+
+function renderLevelProgression() {
+  const root = document.getElementById("level-progression");
+  if (!root) return;
+  const table = document.createElement("table");
+  table.className = "level-table";
+  const thead = document.createElement("thead");
+  const header = document.createElement("tr");
+  ["Nivel", "XP total para alcanzarlo", "XP para el siguiente nivel"].forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    header.append(cell);
+  });
+  thead.append(header);
+  const tbody = document.createElement("tbody");
+  for (let level = 1; level <= 100; level += 1) {
+    const row = document.createElement("tr");
+    const totalXp = level === 1 ? 0 : 25 * (level - 1) * (level + 2);
+    const nextXp = level === 100 ? "Nivel máximo" : (100 + 50 * (level - 1)).toLocaleString("es-ES") + " XP";
+    [String(level), totalXp.toLocaleString("es-ES") + " XP", nextXp].forEach((value) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    });
+    tbody.append(row);
+  }
+  table.append(thead, tbody);
+  root.replaceChildren(table);
+}
+
+renderLevelProgression();
 loadDailyCodes();
 loadUpdates();
