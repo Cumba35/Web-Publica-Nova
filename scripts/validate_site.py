@@ -359,6 +359,34 @@ for page in pages:
     if not any(src.lstrip("./").endswith("assets/js/nova-assistant-launcher.js") for src in parser.scripts):
         errors.append(f"{page.relative_to(ROOT)}: missing global NOVA IA chat launcher.")
 
+# Reinos de Ceniza: public game page, daily server codes and release feed.
+reinos_page = ROOT / "reinos-de-ceniza" / "index.html"
+reinos_script = ROOT / "assets" / "js" / "reinos-de-ceniza.js"
+reinos_styles = ROOT / "assets" / "css" / "reinos-de-ceniza.css"
+reinos_updates = ROOT / "reinos-de-ceniza" / "updates.json"
+for required_file in (reinos_page, reinos_script, reinos_styles, reinos_updates):
+    if not required_file.is_file():
+        errors.append(f"Missing Reinos de Ceniza public asset: {required_file.relative_to(ROOT)}")
+if reinos_page.is_file():
+    reinos_html = reinos_page.read_text(encoding="utf-8")
+    for token, label in (
+        ("id=\"codigos-diarios\"", "daily code section"),
+        ("id=\"actualizaciones\"", "game update feed"),
+        ("../assets/js/reinos-de-ceniza.js", "daily code and update loader"),
+        ("../assets/css/reinos-de-ceniza.css", "game page stylesheet"),
+    ):
+        if token not in reinos_html:
+            errors.append(f"reinos-de-ceniza/index.html: missing {label}.")
+if reinos_script.is_file():
+    reinos_js = reinos_script.read_text(encoding="utf-8")
+    for token, label in (
+        ("/functions/v1/reinos-daily-codes", "server daily code endpoint"),
+        ("updates.json", "release update feed"),
+        ("navigator.clipboard.writeText", "copy-code action"),
+    ):
+        if token not in reinos_js:
+            errors.append(f"assets/js/reinos-de-ceniza.js: missing {label}.")
+
 if errors:
     print("NOVA public site validation FAILED")
     for error in errors:
