@@ -26,6 +26,7 @@
         <a href="/Web-Publica-Nova/nova-nexus/">Nova Nexus</a>
         <a href="#juego">El juego</a>
         <a href="#codigos-diarios">Códigos diarios</a>
+        <a href="#progresion">Progresión</a>
         <a href="#actualizaciones">Actualizaciones</a>
         <a href="/Web-Publica-Nova/#donaciones">Donaciones</a>
       </nav>
@@ -86,6 +87,23 @@
         <article class="daily-code-card loading-card"><span class="reward-label">Cargando</span><h3>Recompensa diaria</h3><p>Esperando respuesta del servidor…</p></article>
       </div>
       <p class="daily-footnote">Para canjearlos, abre el menú de códigos dentro del juego. El modo individual necesita conexión a Internet durante el canje; el modo online valida la cuenta y guarda la recompensa en el servidor. La hora del dispositivo no determina la vigencia.</p>
+    </section>
+
+    <section id="progresion" class="game-section progression-section">
+      <div class="section-heading">
+        <p class="eyebrow">DESARROLLO DEL PERSONAJE</p>
+        <h2>Experiencia y niveles</h2>
+        <p>La experiencia se acumula. Al alcanzar el requisito, el personaje sube automáticamente de nivel y conserva los puntos sobrantes. La progresión está disponible en la campaña individual y se sincroniza desde la experiencia guardada por el servidor en el modo online.</p>
+      </div>
+      <div class="progression-summary">
+        <article><span>Nivel máximo</span><strong>100</strong></article>
+        <article><span>XP para nivel 2</span><strong>100</strong></article>
+        <article><span>XP total para nivel 100</span><strong>252 450</strong></article>
+      </div>
+      <p class="progression-formula">Coste del siguiente nivel: <code>100 + 50 × (nivel actual − 1)</code>. XP total para alcanzar el nivel N: <code>25 × (N − 1) × (N + 2)</code>.</p>
+      <div class="level-table-wrap" id="level-progression" aria-live="polite">
+        <p class="empty-updates">Preparando la tabla de experiencia…</p>
+      </div>
     </section>
 
     <section id="actualizaciones" class="game-section updates-section">
