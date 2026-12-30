@@ -10,7 +10,8 @@ Portal público de distribución del ecosistema NOVA.
 
 ## Sitios publicados
 
-1. [Nova Apps](https://cumba35.github.io/Web-Publica-Nova/nova-apps/)
+1. [Nova Apps — tienda oficial](https://cumba35.github.io/Web-Publica-Nova/nova-apps/)
+12. [Reinos de Ceniza — ficha del juego](https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/)
 2. [Nova E-commerce](https://cumba35.github.io/Web-Publica-Nova/nova-ecommerce/)
 3. [Nova Bank](https://cumba35.github.io/Web-Publica-Nova/nova-bank/)
 4. [Nova Novels](https://cumba35.github.io/Web-Publica-Nova/nova-novels/)
@@ -52,7 +53,7 @@ El workflow `.github/workflows/pages.yml`:
 
 Estas páginas son superficies públicas informativas y enlaces de acceso; no sustituyen los frontends autenticados ni crean servicios de backend por sí solas.
 
-- Nova Apps enlaza al catálogo y a los apartados públicos de proyectos y recursos de usuarios.
+- Nova Apps funciona como tienda/catálogo oficial de aplicaciones, videojuegos, módulos y proyectos; la comunidad de creadores se mantiene en una sección independiente.
 - Nova E-commerce enlaza a la PWA existente. No se habilitan cobros ni pagos reales.
 - Nova Bank enlaza a su frontend autenticado; no es un banco físico ni expone saldos u operaciones.
 - Nova Novels mantiene WordPress como biblioteca pública activa. No se republican obras ni portadas hasta revisar derechos y atribución.
