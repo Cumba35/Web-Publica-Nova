@@ -11,7 +11,6 @@ Portal público de distribución del ecosistema NOVA.
 ## Sitios publicados
 
 1. [Nova Apps — tienda oficial](https://cumba35.github.io/Web-Publica-Nova/nova-apps/)
-12. [Reinos de Ceniza — ficha del juego](https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/)
 2. [Nova E-commerce](https://cumba35.github.io/Web-Publica-Nova/nova-ecommerce/)
 3. [Nova Bank](https://cumba35.github.io/Web-Publica-Nova/nova-bank/)
 4. [Nova Novels](https://cumba35.github.io/Web-Publica-Nova/nova-novels/)
@@ -22,7 +21,7 @@ Portal público de distribución del ecosistema NOVA.
 9. [NOVA IA](https://cumba35.github.io/Web-Publica-Nova/nova-ia/)
 10. [Fútbol Nova](https://cumba35.github.io/Web-Publica-Nova/futbol-nova/)
 11. [NOVA Engine](https://cumba35.github.io/Web-Publica-Nova/nova-engine/)
-12. [Reinos de Ceniza: Bajo la Corona](https://cumba35.github.io/Web-Publica-Nova/reinos-de-ceniza/)
+12. [Reinos de Ceniza: Bajo la Corona](https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/)
 
 Nova Workspace queda excluido del portal público.
 
