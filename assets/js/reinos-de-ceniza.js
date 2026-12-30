@@ -1,5 +1,5 @@
 const DAILY_CODES_URL = "https://suirbghmnuxixktzkrze.supabase.co/functions/v1/reinos-daily-codes";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1ZmYJ5J-A8hGDIcUIOiY3g_dYOKdnIp"; // gitleaks:allow — clave publishable pública de Supabase, no es un secreto.
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1ZmYJ5J-A8hGDIcUIOiY3g_dYOKdnIp";
 
 const dailyStatus = document.getElementById("daily-code-status");
 const dailyDate = document.getElementById("daily-code-date");
