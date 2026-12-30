@@ -4,6 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import json
 import re
 import sys
 from xml.etree import ElementTree as ET
@@ -358,6 +359,68 @@ for page in pages:
     parser.feed(page.read_text(encoding="utf-8"))
     if not any(src.lstrip("./").endswith("assets/js/nova-assistant-launcher.js") for src in parser.scripts):
         errors.append(f"{page.relative_to(ROOT)}: missing global NOVA IA chat launcher.")
+
+# Ensure Nova Nexus' searchable project catalogue includes the game page.
+nexus_catalog = ROOT / "nova-nexus" / "proyectos-oficiales.json"
+if not nexus_catalog.is_file():
+    errors.append("Missing Nova Nexus official project catalogue.")
+else:
+    try:
+        catalog_data = json.loads(nexus_catalog.read_text(encoding="utf-8"))
+        catalog_projects = catalog_data.get("projects", [])
+        if not any(project.get("id") == "reinos-de-ceniza" for project in catalog_projects):
+            errors.append("Nova Nexus project catalogue is missing Reinos de Ceniza.")
+        if catalog_data.get("count") != len(catalog_projects):
+            errors.append("Nova Nexus project catalogue count does not match its project list.")
+    except (json.JSONDecodeError, OSError) as error:
+        errors.append(f"Nova Nexus project catalogue is invalid: {error}")
+
+
+# Nova Apps official storefront manifest and client assets.
+storefront_page = ROOT / "nova-apps" / "index.html"
+storefront_catalog = ROOT / "nova-apps" / "catalogo.json"
+storefront_script = ROOT / "nova-apps" / "catalogo.js"
+storefront_styles = ROOT / "nova-apps" / "catalogo.css"
+storefront_updates = ROOT / "nova-apps" / "actualizaciones.json"
+for required_file in (storefront_page, storefront_catalog, storefront_script, storefront_styles, storefront_updates):
+    if not required_file.is_file(): errors.append(f"Missing Nova Apps storefront asset: {required_file.relative_to(ROOT)}")
+if storefront_catalog.is_file():
+    try:
+        data=json.loads(storefront_catalog.read_text(encoding="utf-8")); entries=data.get("items",[]); ids=[x.get("id") for x in entries]
+        if len(ids)!=len(set(ids)): errors.append("nova-apps/catalogo.json: duplicate IDs.")
+        if data.get("count")!=len(entries): errors.append("nova-apps/catalogo.json: incorrect count.")
+        if not any(x.get("id")=="reinos-de-ceniza" and x.get("href")=="./juegos/reinos-de-ceniza/" for x in entries): errors.append("Nova Apps catalog does not nest Reinos de Ceniza.")
+        if any(x.get("downloadUrl") for x in entries): errors.append("Catalog has unverified download URLs.")
+    except (json.JSONDecodeError,OSError) as error: errors.append(f"Nova Apps catalog invalid: {error}")
+
+# Reinos de Ceniza: public game page, daily server codes and release feed.
+reinos_page = ROOT / "nova-apps" / "juegos" / "reinos-de-ceniza" / "index.html"
+reinos_script = ROOT / "assets" / "js" / "reinos-de-ceniza.js"
+reinos_styles = ROOT / "assets" / "css" / "reinos-de-ceniza.css"
+reinos_updates = ROOT / "nova-apps" / "juegos" / "reinos-de-ceniza" / "updates.json"
+for required_file in (reinos_page, reinos_script, reinos_styles, reinos_updates):
+    if not required_file.is_file():
+        errors.append(f"Missing Reinos de Ceniza public asset: {required_file.relative_to(ROOT)}")
+if reinos_page.is_file():
+    reinos_html = reinos_page.read_text(encoding="utf-8")
+    for token, label in (
+        ("id=\"codigos-diarios\"", "daily code section"),
+        ("id=\"daily-code-expiry\"", "daily code expiry"),
+        ("id=\"actualizaciones\"", "game update feed"),
+        ("../../../assets/js/reinos-de-ceniza.js", "daily code and update loader"),
+        ("../../../assets/css/reinos-de-ceniza.css", "game page stylesheet"),
+    ):
+        if token not in reinos_html:
+            errors.append(f"nova-apps/juegos/reinos-de-ceniza/index.html: missing {label}.")
+if reinos_script.is_file():
+    reinos_js = reinos_script.read_text(encoding="utf-8")
+    for token, label in (
+        ("/functions/v1/reinos-daily-codes", "server daily code endpoint"),
+        ("updates.json", "release update feed"),
+        ("navigator.clipboard.writeText", "copy-code action"),
+    ):
+        if token not in reinos_js:
+            errors.append(f"assets/js/reinos-de-ceniza.js: missing {label}.")
 
 if errors:
     print("NOVA public site validation FAILED")

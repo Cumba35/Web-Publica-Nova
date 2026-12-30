@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-30",
+  "source": "Registro oficial NOVA; no expone repositorios privados.",
+  "count": 35,
+  "items": [
+    {
+      "id": "calculador-nova",
+      "name": "Calculador Nova",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "Planificación técnica",
+      "summary": "Calculadora Android básica y científica con interfaz inspirada en la captura de referencia del propietario, historial local y funcionamiento offline.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "contador-cup",
+      "name": "Contador CUP",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "En desarrollo",
+      "summary": "Aplicación web/PWA para contar efectivo, gestionar cajas, movimientos e informes.",
+      "platforms": [
+        "Android",
+        "Web"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": true,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-bank",
+      "name": "Nova Bank",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "En desarrollo",
+      "summary": "Aplicación/servicio bancario basado en Java y Spring Boot.",
+      "platforms": [
+        "Web"
+      ],
+      "icon": "../assets/icons/nova-bank.svg",
+      "href": "../nova-bank/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-creator",
+      "name": "NOVA Creator",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "Prototipo en evaluación",
+      "summary": "Constructor visual de aplicaciones para el ecosistema NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-game-studio",
+      "name": "Nova Game Studio (nombre provisional)",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "Herramienta propia para organizar proyectos de videojuegos, motores, plantillas, recursos, licencias, versiones, pruebas y exportaciones.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-ia",
+      "name": "NOVA IA",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "APK debug compilado; validación en dispositivo pendiente",
+      "summary": "Asistente de inteligencia artificial NOVA con aplicación Android, motor local y backend opcional.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "../assets/icons/nova-ia.svg",
+      "href": "../nova-ia/",
+      "featured": true,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-novels",
+      "name": "Nova Novels",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "Sitio publicado; cuenta y atribución integradas",
+      "summary": "Biblioteca digital de novelas, fichas, géneros y estados editoriales.",
+      "platforms": [
+        "Web"
+      ],
+      "icon": "../assets/icons/nova-novels.svg",
+      "href": "../nova-novels/",
+      "featured": true,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-wifi-manager",
+      "name": "Nova WiFi Manager",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "En definición",
+      "summary": "Aplicación Android para administrar conexiones y redes Wi-Fi compatibles.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": true,
+      "downloadUrl": null
+    },
+    {
+      "id": "radio-nova",
+      "name": "Radio Nova",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "Planificación técnica",
+      "summary": "Aplicación Android para sintonizar emisoras cubanas por recepción FM/AM terrestre sin Internet cuando el dispositivo tenga receptor compatible.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "reloj-nova",
+      "name": "Reloj Nova",
+      "category": "Aplicación",
+      "kind": "app",
+      "status": "En desarrollo",
+      "summary": "Aplicación Android de reloj, alarmas, temporizador y cronómetro basada en Clock 2.32.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "📱",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-testlab",
+      "name": "Nova TestLab",
+      "category": "Calidad y pruebas",
+      "kind": "project",
+      "status": "Activo; suites y criterios de aceptación en evolución.",
+      "summary": "Repositorio de pruebas, validación y seguimiento de incidencias del ecosistema.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "✦",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "noticias-nova",
+      "name": "Noticias Nova",
+      "category": "Comunicación",
+      "kind": "project",
+      "status": "Micrositio informativo publicado; flujo editorial verificado pendiente.",
+      "summary": "Proyecto editorial para noticias contrastadas, atribución de fuentes y correcciones transparentes.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "../assets/icons/noticias-nova.svg",
+      "href": "../noticias-nova/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-chat",
+      "name": "Nova Chat",
+      "category": "Comunicación",
+      "kind": "project",
+      "status": "En desarrollo; implementación y pruebas de mensajería pendientes.",
+      "summary": "Sistema de mensajería directa y grupal entre usuarios del ecosistema NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "../assets/icons/nova-chat.svg",
+      "href": "../nova-chat/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-engine",
+      "name": "NOVA Engine",
+      "category": "Desarrollo de videojuegos",
+      "kind": "project",
+      "status": "Carcasa web y compilación HTML/WebAssembly integradas; editor y runtime completos pendientes.",
+      "summary": "Motor de videojuegos propio, con navegador como plataforma principal y compatibilidad prevista para PC y Android.",
+      "platforms": [
+        "Web",
+        "PC",
+        "Android"
+      ],
+      "icon": "../assets/icons/nova-engine.svg",
+      "href": "../nova-engine/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-core",
+      "name": "Nova Core",
+      "category": "Infraestructura",
+      "kind": "project",
+      "status": "Estructura documental en preparación; todavía no es una dependencia de producción.",
+      "summary": "Biblioteca compartida y contratos técnicos para reducir duplicación entre proyectos NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "✦",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-workspace",
+      "name": "Nova Workspace",
+      "category": "Infraestructura",
+      "kind": "project",
+      "status": "Repositorio maestro activo.",
+      "summary": "Espacio maestro para código fuente, documentación, proyectos, catálogo y recursos oficiales NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "✦",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "futbol-nova-graphics-enhancements",
+      "name": "Mejoras gráficas",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "En desarrollo",
+      "summary": "Agregado opcional para Fútbol Nova que mejora iluminación, exposición, luz ambiental y sombras mediante perfiles configurables.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "multimedia-nova",
+      "name": "Multimedia Nova",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Backend desplegado; OAuth externo pendiente",
+      "summary": "Servicio privado de almacenamiento multimedia e integración con Google Drive y Dropbox.",
+      "platforms": [
+        "Web"
+      ],
+      "icon": "../assets/icons/multimedia-nova.svg",
+      "href": "../multimedia-nova/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "reconocimiento-usuario",
+      "name": "NOVA Reconocimiento de Usuario",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Planificado",
+      "summary": "Módulo de reconocimiento con biometría del sistema y voz, sujeto a compatibilidad y controles de privacidad.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-referidos",
+      "name": "NOVA Referidos y Recompensas",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Integración inicial de acceso; desarrollo pendiente",
+      "summary": "Sistema integrado al acceso de cuenta NOVA para invitar usuarios, aprovechar programas oficiales como Dropbox y mostrar comisiones de afiliación verificables.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-social-bridge",
+      "name": "NOVA Social Bridge",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Adaptadores iniciales y pruebas; conexiones y permisos de plataformas pendientes.",
+      "summary": "Módulo multicanal para integraciones sociales autorizadas y automatización bajo controles NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "interaccion-voz-imagen",
+      "name": "NOVA Voz e Imágenes",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Planificado",
+      "summary": "Módulo complementario para interacción por voz y procesamiento de imágenes en NOVA IA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-whatsapp-manager",
+      "name": "NOVA WhatsApp Manager",
+      "category": "Módulo",
+      "kind": "module",
+      "status": "Código versionado; build y pruebas en teléfono pendientes.",
+      "summary": "Capacidad Android integrada en NOVA IA para gestionar localmente notificaciones de grupos autorizados.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🧩",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-apps",
+      "name": "Nova Apps",
+      "category": "Plataforma",
+      "kind": "platform",
+      "status": "Portal comunitario desplegado; prueba E2E de publicación pendiente.",
+      "summary": "Catálogo oficial de aplicaciones, módulos y recursos, junto con el portal de creaciones comunitarias.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "✦",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-ecommerce",
+      "name": "Nova E-commerce",
+      "category": "Plataforma",
+      "kind": "platform",
+      "status": "PWA y backend Supabase operativos; pagos pendientes",
+      "summary": "Plataforma de comercio electrónico del ecosistema NOVA con cliente web PWA y backend de microservicios.",
+      "platforms": [
+        "Web"
+      ],
+      "icon": "../assets/icons/nova-ecommerce.svg",
+      "href": "../nova-ecommerce/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-nexus",
+      "name": "Nova Nexus",
+      "category": "Plataforma",
+      "kind": "platform",
+      "status": "Portal público activo; administración privada restringida.",
+      "summary": "Centro de coordinación, documentación y administración del ecosistema NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "../assets/icons/nova-nexus.svg",
+      "href": "../nova-nexus/",
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-guard",
+      "name": "Nova Guard",
+      "category": "Seguridad",
+      "kind": "project",
+      "status": "En desarrollo; autorización runtime pendiente.",
+      "summary": "Fuente canónica de políticas, identidad, privacidad, permisos y contratos de seguridad NOVA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "✦",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "futbol-nova",
+      "name": "Fútbol Nova",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "En desarrollo — ficha en catálogo de desarrollo; APK y agregados descargables pendientes",
+      "summary": "Videojuego de fútbol 3D de control directo inspirado en la jugabilidad de PES/FIFA, con modos Partido, Manager, Leyenda, ligas, copas, entrenamiento y personalización.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "🎮",
+      "href": "../futbol-nova/",
+      "featured": true,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-management-sim",
+      "name": "Nova Manager / Nova City (nombre provisional)",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "Simulador de ciudad, empresa o red de servicios con población, economía, producción, transporte y presupuesto.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-mind",
+      "name": "NOVA Mind",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Implementación Android inicial; compilación y validación pendientes",
+      "summary": "Juego Android de habilidad mental y estimación orientativa del rendimiento cognitivo mediante ocho dimensiones, diez niveles y cien pruebas.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-rpg",
+      "name": "Nova RPG (nombre provisional)",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "RPG original con mundo explorable, misiones, combate, inventario, habilidades, progresión y NPC ampliables con IA.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-simulation-lab",
+      "name": "Nova Sim Lab (nombre provisional)",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "Laboratorio de prototipos de física, navegación, generación procedural, importación 3D y herramientas compartidas.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-strategy",
+      "name": "Nova Strategy (nombre provisional)",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "Estrategia original con gestión de recursos, investigación, unidades, diplomacia, campañas y combate.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "nova-survival",
+      "name": "Nova Survival (nombre provisional)",
+      "category": "Videojuego",
+      "kind": "game",
+      "status": "Idea registrada; desarrollo pendiente",
+      "summary": "Exploración, supervivencia, necesidades, clima, recolección, fabricación, refugios, fauna y mundos procedurales.",
+      "platforms": [
+        "Por definir"
+      ],
+      "icon": "🎮",
+      "href": null,
+      "featured": false,
+      "downloadUrl": null
+    },
+    {
+      "id": "reinos-de-ceniza",
+      "name": "Reinos de Ceniza: Bajo la Corona",
+      "category": "Desarrollo de videojuegos",
+      "kind": "game",
+      "status": "Preproducción; videojuego 3D para Android en desarrollo.",
+      "summary": "Sandbox de mundo abierto ambientado en el Caribe de 1701, con Santiago de Cuba como región inicial. Su página pública reúne códigos diarios y novedades verificadas.",
+      "platforms": [
+        "Android"
+      ],
+      "icon": "../assets/icons/reinos-de-ceniza.svg",
+      "href": "./juegos/reinos-de-ceniza/",
+      "featured": true,
+      "downloadUrl": null
+    }
+  ]
+}

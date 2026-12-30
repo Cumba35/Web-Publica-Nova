@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101720">
+  <meta name="description" content="Página oficial de Reinos de Ceniza: Bajo la Corona. Información del juego, códigos diarios, recompensas y actualizaciones de NOVA.">
+  <meta property="og:site_name" content="Nova Apps">
+  <meta property="og:title" content="Reinos de Ceniza: Bajo la Corona">
+  <meta property="og:description" content="Aventura sandbox ambientada en el Caribe de 1701. Consulta los códigos diarios y las novedades oficiales.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/">
+  <link rel="canonical" href="https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/">
+  <title>Reinos de Ceniza: Bajo la Corona · Nova Apps</title>
+  <link rel="icon" href="../../../assets/icons/reinos-de-ceniza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/reinos-de-ceniza.css">
+  <link rel="stylesheet" href="../../../assets/css/nova-assistant-launcher.css">
+</head>
+<body data-site="reinos-de-ceniza">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/Web-Publica-Nova/nova-apps/"><span class="mark">N</span><span>NOVA APPS</span></a>
+      <nav class="nav" aria-label="Navegación del juego">
+        <a href="/Web-Publica-Nova/nova-apps/">Nova Apps</a>
+        <a href="#juego">El juego</a>
+        <a href="#codigos-diarios">Códigos diarios</a>
+        <a href="#progresion">Progresión</a>
+        <a href="#actualizaciones">Actualizaciones</a>
+        <a href="/Web-Publica-Nova/#donaciones">Donaciones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap reinos-page">
+    <section class="reinos-hero" aria-labelledby="game-title">
+      <div class="hero-copy">
+        <p class="eyebrow">NOVA APPS · JUEGOS · FICHA OFICIAL</p>
+        <span class="game-status"><span></span> En desarrollo · Preproducción</span>
+        <h1 id="game-title">Reinos de <em>Ceniza</em></h1>
+        <p class="game-subtitle">Bajo la Corona</p>
+        <p class="game-lead">Un sandbox de mundo abierto ambientado en el Caribe de 1701. Explora, trabaja, comercia y navega en una aventura histórica donde tus decisiones dan forma a tu camino.</p>
+        <div class="hero-actions">
+          <a class="game-button primary" href="#codigos-diarios">Ver códigos de hoy</a>
+          <a class="game-button secondary" href="#actualizaciones">Últimas novedades</a>
+        </div>
+        <div class="game-facts" aria-label="Datos principales del juego">
+          <div><strong>1701</strong><span>Época histórica</span></div>
+          <div><strong>Caribe</strong><span>Región principal</span></div>
+          <div><strong>Android</strong><span>Plataforma objetivo</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun-disc"></div>
+        <div class="horizon"></div>
+        <div class="sailing-ship"><span class="mast"></span><span class="sail sail-one"></span><span class="sail sail-two"></span><span class="hull"></span></div>
+        <div class="hero-art-caption"><span>ILUSTRACIÓN CONCEPTUAL · NO ES CAPTURA</span><span>·</span><span>1701</span></div>
+      </div>
+    </section>
+
+    <section id="juego" class="game-section overview-section">
+      <div class="section-heading">
+        <p class="eyebrow">EL PROYECTO</p>
+        <h2>Una vida por escribir en el Caribe</h2>
+        <p>La historia comienza en Santiago de Cuba. El mundo se construirá sobre una geografía caribeña reconocible, con regiones ampliables mediante módulos independientes.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card"><span class="card-index">01</span><h3>Un mundo abierto</h3><p>Exploración, asentamientos, rutas marítimas y regiones conectadas. Santiago de Cuba será el mapa base.</p></article>
+        <article class="overview-card"><span class="card-index">02</span><h3>Tu propio camino</h3><p>Trabajos, oficios, comercio, pesca, caza, contrabando y distintas formas de ganarte la vida.</p></article>
+        <article class="overview-card"><span class="card-index">03</span><h3>Mar y aventura</h3><p>Navegación, tripulaciones, conflictos y relaciones con comerciantes, autoridades y otros navegantes.</p></article>
+      </div>
+      <p class="development-note">Estos son los pilares de diseño del proyecto; no representan una lista de funciones ya terminadas. El juego final está previsto como experiencia 3D para Android, con cámaras en primera y tercera persona. No se muestran capturas de gameplay porque todavía no hay una build final verificable; se añadirán cuando estén disponibles.</p>
+    </section>
+
+    <section id="codigos-diarios" class="game-section daily-section">
+      <div class="section-heading">
+        <p class="eyebrow">RECOMPENSAS DEL SERVIDOR</p>
+        <h2>Códigos diarios</h2>
+        <p>El servidor genera códigos nuevos cada día. Cada código solo puede canjearse en la fecha UTC indicada y deja de funcionar al comenzar el día siguiente.</p>
+      </div>
+      <div class="daily-toolbar">
+        <div><span class="live-indicator"></span><span id="daily-code-status" role="status" aria-live="polite">Consultando los códigos del servidor…</span></div>
+        <div class="daily-date">Fecha UTC: <strong id="daily-code-date">—</strong><span> · Vence: <strong id="daily-code-expiry">—</strong></span></div>
+      </div>
+      <div id="daily-codes" class="daily-code-grid" aria-live="polite">
+        <article class="daily-code-card loading-card"><span class="reward-label">Cargando</span><h3>Recompensa diaria</h3><p>Esperando respuesta del servidor…</p></article>
+      </div>
+      <p class="daily-footnote">Para canjearlos, abre el menú de códigos dentro del juego. El modo individual necesita conexión a Internet durante el canje; el modo online valida la cuenta y guarda la recompensa en el servidor. La hora del dispositivo no determina la vigencia.</p>
+    </section>
+
+    <section id="progresion" class="game-section progression-section">
+      <div class="section-heading">
+        <p class="eyebrow">DESARROLLO DEL PERSONAJE</p>
+        <h2>Experiencia y niveles</h2>
+        <p>La experiencia se acumula. Al alcanzar el requisito, el personaje sube automáticamente de nivel y conserva los puntos sobrantes. La progresión está disponible en la campaña individual y se sincroniza desde la experiencia guardada por el servidor en el modo online.</p>
+      </div>
+      <div class="progression-summary">
+        <article><span>Nivel máximo</span><strong>100</strong></article>
+        <article><span>XP para nivel 2</span><strong>100</strong></article>
+        <article><span>XP total para nivel 100</span><strong>252 450</strong></article>
+      </div>
+      <p class="progression-formula">Coste del siguiente nivel: <code>100 + 50 × (nivel actual − 1)</code>. XP total para alcanzar el nivel N: <code>25 × (N − 1) × (N + 2)</code>.</p>
+      <div class="level-table-wrap" id="level-progression" aria-live="polite">
+        <p class="empty-updates">Preparando la tabla de experiencia…</p>
+      </div>
+    </section>
+
+    <section id="actualizaciones" class="game-section updates-section">
+      <div class="section-heading">
+        <p class="eyebrow">REGISTRO OFICIAL</p>
+        <h2>Actualizaciones del juego</h2>
+        <p>Versiones, cambios, correcciones y nuevas funciones se publicarán aquí cuando estén listas y verificadas.</p>
+      </div>
+      <div id="game-updates" class="updates-list" aria-live="polite">
+        <p class="empty-updates">Cargando el historial de actualizaciones…</p>
+      </div>
+    </section>
+
+    <section class="game-section project-status-section" id="estado">
+      <div class="status-panel">
+        <div><p class="eyebrow">ESTADO DEL DESARROLLO</p><h2>Construcción por etapas</h2><p>El proyecto se encuentra en preproducción del juego 3D para Android. El prototipo 2D heredado sirve únicamente para probar sistemas y no representa el producto final.</p></div>
+        <dl class="status-list">
+          <div><dt>Estado</dt><dd>Preproducción</dd></div>
+          <div><dt>Plataforma objetivo</dt><dd>Android</dd></div>
+          <div><dt>Inicio de la historia</dt><dd>Santiago de Cuba · 1701</dd></div>
+          <div><dt>Distribución</dt><dd>Módulos regionales independientes</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="game-footer-links">
+      <a href="/Web-Publica-Nova/nova-apps/">Volver a Nova Apps</a>
+      <a href="https://github.com/Cumba35/Proyectos-Nova/tree/main/proyectos/Juegos/reinos-de-ceniza">Repositorio fuente privado · solicitar acceso</a>
+      <a href="/Web-Publica-Nova/#donaciones">Apoyar a NOVA</a>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© NOVA · Reinos de Ceniza: Bajo la Corona</span><span><a href="/Web-Publica-Nova/nova-apps/">Nova Apps</a> · <a href="/Web-Publica-Nova/#donaciones">Donaciones</a></span></div></footer>
+  <script src="../../../assets/js/site-navigation.js" defer></script>
+  <script src="../../../assets/js/reinos-de-ceniza.js" defer></script>
+  <script src="../../../assets/js/nova-assistant-launcher.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "source": "Nova-Workspace/catalogo/recursos.json + registro maestro de repositorios NOVA",
-  "updated_at": "2026-12-27",
-  "count": 34,
+  "source": "Registro maestro de repositorios NOVA + catálogo público de proyectos",
+  "updated_at": "2026-12-30",
+  "count": 35,
   "collaboration": {
     "provider": "GitHub",
     "request_url": "https://github.com/Cumba35/Web-Publica-Nova/issues/new?template=colaborar.yml",
@@ -314,6 +314,16 @@
       "description": "Exploración, supervivencia, necesidades, clima, recolección, fabricación, refugios, fauna y mundos procedurales.",
       "source_url": "https://github.com/Nova-Nexus-C35/Nova-Workspace/tree/main/proyectos/juegos/supervivencia-nova/",
       "source_label": "Código fuente en Nova Workspace"
+    },
+    {
+      "id": "reinos-de-ceniza",
+      "name": "Reinos de Ceniza: Bajo la Corona",
+      "category": "Desarrollo de videojuegos",
+      "status": "Preproducción; videojuego 3D para Android en desarrollo.",
+      "description": "Sandbox de mundo abierto ambientado en el Caribe de 1701, con Santiago de Cuba como región inicial. Su página pública reúne códigos diarios y novedades verificadas.",
+      "source_url": "https://github.com/Cumba35/Proyectos-Nova/tree/main/proyectos/Juegos/reinos-de-ceniza",
+      "source_label": "Código fuente privado · solicitar invitación",
+      "public_url": "https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/"
     }
   ]
 }
