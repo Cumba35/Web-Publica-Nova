@@ -3,6 +3,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1ZmYJ5J-A8hGDIcUIOiY3g_dYOKdnIp
 
 const dailyStatus = document.getElementById("daily-code-status");
 const dailyDate = document.getElementById("daily-code-date");
+const dailyExpiry = document.getElementById("daily-code-expiry");
 const dailyCodesRoot = document.getElementById("daily-codes");
 const updatesRoot = document.getElementById("game-updates");
 
@@ -87,9 +88,14 @@ async function loadDailyCodes() {
       validCodes.forEach((code) => dailyCodesRoot.append(makeCodeCard(code)));
     }
     dailyDate.textContent = formatDate(String(data.date));
+    dailyExpiry.textContent = new Intl.DateTimeFormat("es-ES", {
+      day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit", timeZone: "UTC", hourCycle: "h23"
+    }).format(new Date(data.valid_until)) + " UTC";
     dailyStatus.textContent = "Códigos activos · el cambio se realiza a las 00:00 UTC.";
   } catch {
     dailyStatus.textContent = "No se pudo consultar el servidor de códigos. Inténtalo de nuevo más tarde.";
+    dailyExpiry.textContent = "—";
     dailyCodesRoot.replaceChildren();
     const error = document.createElement("p");
     error.className = "empty-updates";
