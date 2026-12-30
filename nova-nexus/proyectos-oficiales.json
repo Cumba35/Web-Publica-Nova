@@ -322,7 +322,8 @@
       "status": "Preproducción; videojuego 3D para Android en desarrollo.",
       "description": "Sandbox de mundo abierto ambientado en el Caribe de 1701, con Santiago de Cuba como región inicial. Su página pública reúne códigos diarios y novedades verificadas.",
       "source_url": "https://github.com/Cumba35/Proyectos-Nova/tree/main/proyectos/Juegos/reinos-de-ceniza",
-      "source_label": "Código fuente privado · solicitar invitación"
+      "source_label": "Código fuente privado · solicitar invitación",
+      "public_url": "https://cumba35.github.io/Web-Publica-Nova/nova-apps/juegos/reinos-de-ceniza/"
     }
   ]
 }
