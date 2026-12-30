@@ -1,0 +1,74 @@
+:root{--rc-ink:#101720;--rc-panel:#17232d;--rc-panel-2:#1d2b35;--rc-line:rgba(223,194,143,.22);--rc-gold:#d5ad70;--rc-gold-light:#f0d6a4;--rc-muted:#b8c2c7;--rc-paper:#f1eee6}
+body[data-site="reinos-de-ceniza"]{background:#0b141c;color:var(--rc-paper)}
+.reinos-page{max-width:1160px}
+.reinos-hero{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;min-height:590px;padding:clamp(28px,5vw,64px);margin:28px auto 70px;overflow:hidden;border:1px solid var(--rc-line);border-radius:28px;background:radial-gradient(circle at 78% 25%,rgba(192,119,65,.22),transparent 28%),linear-gradient(135deg,#1b2b35 0%,#101b24 55%,#10151b 100%);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.reinos-hero .eyebrow,.game-section .eyebrow,.status-panel .eyebrow{color:var(--rc-gold);letter-spacing:.18em;font-size:.72rem;font-weight:800}
+.game-status{display:inline-flex;align-items:center;gap:9px;margin:18px 0 10px;padding:8px 12px;border:1px solid rgba(213,173,112,.38);border-radius:999px;color:var(--rc-gold-light);font-size:.78rem}
+.game-status span,.live-indicator{width:8px;height:8px;border-radius:50%;background:#c89c5b;box-shadow:0 0 0 4px rgba(200,156,91,.14)}
+.reinos-hero h1{margin:8px 0 0;font-family:Georgia,serif;font-size:clamp(3.4rem,8vw,6.8rem);line-height:.9;letter-spacing:-.065em;color:#f4ead8}
+.reinos-hero h1 em{color:var(--rc-gold);font-weight:500}
+.game-subtitle{margin:14px 0 20px;color:#d5c3a6;font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,2rem);letter-spacing:.16em;text-transform:uppercase}
+.game-lead{max-width:560px;color:#c5d0d4;font-size:1.05rem;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 36px}
+.game-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:9px;text-decoration:none;font-weight:750;transition:transform .2s,background .2s}
+.game-button:hover{transform:translateY(-2px)}
+.game-button.primary{background:var(--rc-gold);color:#1a2024}
+.game-button.secondary{border:1px solid rgba(240,214,164,.45);color:#f0d6a4;background:rgba(255,255,255,.025)}
+.game-facts{display:flex;flex-wrap:wrap;gap:30px}
+.game-facts div{display:grid;gap:4px}
+.game-facts strong{font-family:Georgia,serif;color:#f2d7a6;font-size:1.35rem}
+.game-facts span{color:#aab8bd;font-size:.78rem}
+.hero-art{position:relative;align-self:stretch;min-height:370px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#273d48 0%,#9a6b4f 47%,#172b36 48%,#0b1822 100%);isolation:isolate}
+.hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,23,32,.25),transparent 50%),linear-gradient(0deg,rgba(4,12,18,.7),transparent 65%)}
+.sun-disc{position:absolute;top:17%;right:19%;width:clamp(90px,13vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f2d5a0 0%,#d49b69 60%,rgba(212,155,105,.1) 72%);box-shadow:0 0 70px rgba(234,178,117,.28)}
+.horizon{position:absolute;left:-10%;right:-10%;bottom:22%;height:2px;background:rgba(239,202,153,.45);box-shadow:0 10px 30px rgba(239,202,153,.2)}
+.sailing-ship{position:absolute;z-index:2;left:12%;right:12%;bottom:24%;height:48%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.mast{position:absolute;left:51%;top:0;width:4px;height:85%;background:#211d1a;transform:rotate(1deg);transform-origin:bottom}
+.sail{position:absolute;bottom:22%;background:linear-gradient(120deg,#e1d3b4,#bda98a);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);opacity:.94}
+.sail-one{left:25%;width:26%;height:78%;transform:skewY(-4deg)}
+.sail-two{left:53%;width:22%;height:60%;transform:skewY(5deg)}
+.hull{position:absolute;left:14%;right:8%;bottom:8%;height:15%;background:linear-gradient(180deg,#8b5c3d,#34251f);clip-path:polygon(0 0,100% 0,88% 100%,14% 100%)}
+.hero-art-caption{position:absolute;z-index:3;bottom:20px;left:22px;right:22px;display:flex;gap:10px;justify-content:center;color:rgba(242,222,190,.8);font-size:.68rem;letter-spacing:.3em}
+.game-section{margin:72px auto}
+.section-heading{max-width:760px;margin-bottom:28px}
+.section-heading h2,.status-panel h2{margin:8px 0 12px;color:#f2eadb;font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.25rem);font-weight:500;letter-spacing:-.035em}
+.section-heading>p:last-child,.status-panel p{color:var(--rc-muted);line-height:1.75}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.overview-card{padding:24px;border:1px solid var(--rc-line);border-radius:16px;background:linear-gradient(150deg,rgba(36,52,62,.94),rgba(18,29,38,.96))}
+.card-index{color:var(--rc-gold);font-size:.72rem;letter-spacing:.18em}
+.overview-card h3{margin:22px 0 10px;color:#f0e7d7;font-family:Georgia,serif;font-size:1.45rem;font-weight:500}
+.overview-card p{margin:0;color:#b8c4c8;line-height:1.7;font-size:.94rem}
+.development-note,.daily-footnote{margin:18px 0 0;color:#9eacb2;font-size:.86rem;line-height:1.7}
+.daily-section{padding:clamp(22px,4vw,40px);border:1px solid rgba(213,173,112,.32);border-radius:22px;background:linear-gradient(145deg,#1b2a33,#111b23)}
+.daily-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 16px;margin-bottom:18px;border:1px solid rgba(213,173,112,.18);border-radius:12px;background:rgba(5,12,18,.25);color:#c4cdd0;font-size:.88rem}
+.daily-toolbar>div:first-child{display:flex;align-items:center;gap:12px}
+.daily-date strong{color:var(--rc-gold-light)}
+.daily-code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.daily-code-card{padding:22px;border:1px solid rgba(213,173,112,.3);border-radius:15px;background:linear-gradient(155deg,#263943,#17252e)}
+.daily-code-card .reward-label{color:var(--rc-gold);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.daily-code-card h3{margin:12px 0 6px;color:#f2eadb;font-family:Georgia,serif;font-size:1.4rem;font-weight:500}
+.reward-amount{margin:0 0 18px;color:#e9d1a9;font-size:1.12rem;font-weight:800}
+.daily-code-value{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px dashed rgba(231,201,151,.4);border-radius:10px;background:rgba(6,13,18,.35)}
+.daily-code-value code{color:#fff1d7;font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:800;letter-spacing:.09em;overflow-wrap:anywhere}
+.copy-code{flex:0 0 auto;border:1px solid rgba(231,201,151,.45);border-radius:8px;padding:8px 12px;background:transparent;color:#f0d6a4;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.copy-code:hover{background:rgba(231,201,151,.12)}
+.daily-code-meta{margin:14px 0 0;color:#aab8bd;font-size:.78rem}
+.loading-card{min-height:150px}
+.updates-list{display:grid;gap:12px}
+.update-card{padding:20px 22px;border:1px solid var(--rc-line);border-radius:14px;background:rgba(24,38,48,.7)}
+.update-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--rc-gold);font-size:.75rem;letter-spacing:.06em}
+.update-card h3{margin:9px 0;color:#eee5d5;font-family:Georgia,serif;font-size:1.3rem;font-weight:500}
+.update-card p{margin:0;color:#b8c4c8;line-height:1.7}
+.empty-updates{padding:24px;border:1px dashed rgba(213,173,112,.3);border-radius:14px;color:#b5c0c5;background:rgba(255,255,255,.02)}
+.status-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:clamp(22px,4vw,38px);border:1px solid var(--rc-line);border-radius:20px;background:linear-gradient(130deg,#1b2b34,#111b23)}
+.status-list{display:grid;gap:0;margin:0}
+.status-list div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(213,173,112,.14)}
+.status-list div:last-child{border:0}
+.status-list dt{color:#aebbc0;font-size:.84rem}
+.status-list dd{margin:0;color:#f0d6a4;text-align:right;font-size:.85rem;font-weight:700}
+.game-footer-links{display:flex;gap:20px;flex-wrap:wrap;padding:25px 0 50px;border-top:1px solid var(--rc-line)}
+.game-footer-links a{color:#e3c28f;font-size:.88rem}
+@media(max-width:820px){.reinos-hero{grid-template-columns:1fr;margin:18px auto 52px}.hero-art{min-height:300px}.overview-grid{grid-template-columns:1fr}.status-panel{grid-template-columns:1fr}}
+@media(max-width:560px){.reinos-hero{padding:24px;border-radius:18px}.reinos-hero h1{font-size:3.6rem}.hero-art{min-height:245px}.game-facts{gap:18px}.daily-code-grid{grid-template-columns:1fr}.daily-toolbar{align-items:flex-start;flex-direction:column}.daily-code-value{align-items:flex-start;flex-direction:column}.copy-code{width:100%}.status-list div{align-items:flex-start;flex-direction:column;gap:5px}.status-list dd{text-align:left}}
+@media(prefers-reduced-motion:reduce){.game-button{transition:none}}
